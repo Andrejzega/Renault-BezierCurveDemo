@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Renault engineer Pierre Bézier turned car bodies into curves a computer could draw.">
+  <title>Renault | The Curve That Shaped the Car</title>
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- The Bézier curve is drawn here, behind all of the content. -->
+  <canvas id="curve-canvas"></canvas>
+
+  <!-- The two buttons are only for show. -->
+  <header class="navbar">
+    <button class="nav-button" type="button" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
+      </svg>
+    </button>
+
+    <!-- The logo reuses the path from the <svg> further down the page. -->
+    <svg class="logo" viewBox="0 0 1280 1684" role="img" aria-label="Renault logo">
+      <use href="#renault-logo-path"></use>
+    </svg>
+
+    <button class="nav-button" type="button" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </header>
+
+  <!--
+    HOW THE PAGE CONTROLS THE CURVE
+    Every .curve-row is one stop on the timeline.
+    Every .curve-anchor inside it is a place the curve passes through.
+    One anchor in a row: the curve stays single.
+    Two anchors in a row: the curve splits, and rejoins at the next single anchor.
+  -->
+  <main>
+
+    <!-- The line starts on the marker, to the right of the title. -->
+    <section class="hero curve-row">
+      <div class="hero-text">
+        <h1>The Curve That Shaped the Car</h1>
+        <p class="hero-lead">How a Renault engineer turned car bodies into numbers, and how those numbers became the curves in every font and logo.</p>
+
+        <!-- Laid out like the title block in the corner of an engineering drawing. -->
+        <dl class="title-block">
+          <div>
+            <dt>Engineer</dt>
+            <dd>Pierre Bézier</dd>
+          </div>
+          <div>
+            <dt>Works</dt>
+            <dd>Renault, Billancourt</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>1933–1975</dd>
+          </div>
+          <div>
+            <dt>Drawn with</dt>
+            <dd>4 points per curve</dd>
+          </div>
+        </dl>
+
+        <p class="scroll-hint">Scroll down to draw the curve.</p>
+      </div>
+      <div class="marker curve-anchor"></div>
+    </section>
+
+    <article class="entry image-left curve-row">
+      <img class="picture curve-anchor logo-image" src="img/1912-bernstein.png" alt="Graph of the Bernstein polynomials, the weights behind a Bézier curve">
+      <div class="text">
+        <p class="year">1912</p>
+        <h2>The maths came first</h2>
+        <p>Long before anyone drew a car on a computer, the mathematician Sergei Bernstein described a family of polynomials that blend a few points into one smooth shape.</p>
+        <p>Fifty years later, the same polynomials became the hidden weights inside every Bézier curve.</p>
+      </div>
+    </article>
+
+    <article class="entry image-right curve-row">
+      <img class="picture curve-anchor" src="img/1933-billancourt.jpg" alt="Old postcard of the Renault factories in Billancourt">
+      <div class="text">
+        <p class="year">1933</p>
+        <h2>An engineer joins Renault</h2>
+        <p>Pierre Bézier, a young engineer from Paris, started work at Renault's factory in Billancourt. He stayed for 42 years.</p>
+        <p>He designed the machine tools that built Renault's engines and rose to head of production engineering. Machines that followed numbers made him ask a new question: could the shape of a car be written down as numbers too?</p>
+      </div>
+    </article>
+
+    <article class="entry image-left curve-row">
+      <img class="picture curve-anchor logo-image" src="img/1960s-bezier-construction.gif" alt="Animation of a cubic Bézier curve being built from four points">
+      <div class="text">
+        <p class="year">1960s</p>
+        <h2>Four points make a curve</h2>
+        <p>Car bodies were drawn by hand and shaped in clay, and every copy of a drawing came out a little different. Bézier wanted a curve that could be described exactly.</p>
+        <p>His answer: two end points and two control points. Move a control point and the curve follows. At Citroën, Paul de Casteljau had found the same idea in 1959, but Citroën kept it secret, so the curves carry Bézier's name.</p>
+        <p>The line on this page is drawn with de Casteljau's method.</p>
+      </div>
+    </article>
+
+    <article class="entry image-right curve-row">
+      <img class="picture curve-anchor logo-image" src="img/1960s-bezier-surface.png" alt="A Bézier surface shaped by a grid of control points">
+      <div class="text">
+        <p class="year">Late 1960s</p>
+        <h2>UNISURF: curves become car bodies</h2>
+        <p>One curve is not a car. Bézier joined curves into surfaces, each one shaped by a small grid of control points.</p>
+        <p>The result was UNISURF, Renault's system for designing body panels on a computer. The numbers went straight to machines that milled the models, with no hand-drawn copies in between.</p>
+      </div>
+    </article>
+
+    <article class="entry image-left curve-row">
+      <img class="picture curve-anchor" src="img/1975-bezier-plaque.jpg" alt="Street sign of Passage Pierre Bézier in Boulogne-Billancourt">
+      <div class="text">
+        <p class="year">1975</p>
+        <h2>A name on the map</h2>
+        <p>Bézier retired from Renault in 1975 and went on to teach and write about his curves. In 1985 he received the Steven A. Coons Award, one of the highest honours in computer graphics.</p>
+        <p>Today a passage in Boulogne-Billancourt, near the old Renault factory, carries his name.</p>
+      </div>
+    </article>
+
+    <article class="entry image-right curve-row">
+      <img class="picture curve-anchor logo-image" src="img/logo/renault-logo-original.png" alt="The flat Renault diamond logo from 2021">
+      <div class="text">
+        <p class="year">2021</p>
+        <h2>Curves on the badge</h2>
+        <p>Renault's new flat diamond was made for screens. Like almost every modern logo, it is stored as Bézier paths, not as pixels.</p>
+        <p>Its edges happen to be straight, and a straight line is simply a Bézier curve whose control points sit on the line.</p>
+      </div>
+    </article>
+
+    <!-- Two anchors in this row, so the curve splits here. -->
+    <article class="entry split curve-row" id="zoom-row">
+      <div class="picture curve-anchor zoom-box">
+        <img class="zoom-target raster" src="img/logo/renault-logo.jpg" alt="The Renault logo saved as a JPG">
+      </div>
+      <div class="text">
+        <p class="year">Pixels or points</p>
+        <h2>Raster vs. vector</h2>
+        <p><strong>Left:</strong> a JPG, a grid of pixels. Enlarge it and the steps show.</p>
+        <p><strong>Right:</strong> an SVG, a few Bézier points. It stays sharp at any size.</p>
+        <button class="zoom-button" id="zoom-button" type="button" aria-pressed="false">Zoom in on an edge</button>
+      </div>
+      <div class="picture curve-anchor zoom-box">
+        <svg class="zoom-target" viewBox="0 0 1280 1684" fill="black" role="img" aria-label="The Renault logo drawn as an SVG">
+          <path id="renault-logo-path" d="M 448,0 C 448,0 576,0 576,0 576,0 127,842 127,842 127,842 512,1561 512,1561 512,1561 896,842 896,842 896,842 671,421 671,421 671,421 735,302 735,302 735,302 1022,842 1022,842 1022,842 576,1684 576,1684 576,1684 448,1684 448,1684 448,1684 0,842 0,842 0,842 448,0 448,0 Z M 704,0 C 704,0 832,0 832,0 832,0 1280,842 1280,842 1280,842 832,1684 832,1684 832,1684 704,1684 704,1684 704,1684 1153,842 1153,842 1153,842 768,123 768,123 768,123 384,842 384,842 384,842 608,1263 608,1263 608,1263 544,1382 544,1382 544,1382 256,842 256,842 256,842 704,0 704,0 Z"></path>
+        </svg>
+      </div>
+    </article>
+
+    <!-- One anchor again, so the two branches rejoin here. -->
+    <article class="entry image-left curve-row">
+      <canvas id="logo-canvas" class="picture curve-anchor" width="800" height="600"></canvas>
+      <div class="text">
+        <p class="year">Today</p>
+        <h2>Curves everywhere</h2>
+        <p>Bézier curves now draw car bodies, the letters in every font, the shapes in vector graphics and the animations on websites.</p>
+        <p>The diamond in this box is not an image file. JavaScript draws it on a canvas, one <strong>bezierCurveTo()</strong> for every edge, just like the line that led you down this page.</p>
+      </div>
+    </article>
+
+    <section class="ending curve-row">
+      <div class="marker curve-anchor"></div>
+      <p class="end-note">That is the whole curve. Scroll back up to undraw it.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p><strong>Disclaimer:</strong> this is a school project. It is not an official Renault website and is not affiliated with or endorsed by Renault.</p>
+    <p>Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0).</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/logo.js"></script>
+</body>
+</html>
