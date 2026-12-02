@@ -35,6 +35,14 @@ You can **[check out the website](https://andrejzega.github.io/Renault-BezierCur
 
 ![Showcase picture](docs/showcase.png)
 
+### Tracing in GIMP
+
+The logo and the Twingo were outlined with the Paths tool in GIMP. The points of these paths are used in `js/logo.js`, `js/twingo.js` and the `<svg>` tag.
+
+![Renault logo traced in GIMP](docs/gimp-logo.png)
+
+![Renault Twingo traced in GIMP](docs/gimp-twingo.png)
+
 ## Project Structure
 
 ```text
