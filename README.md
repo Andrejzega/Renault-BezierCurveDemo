@@ -23,8 +23,9 @@ You can **[check out the website](https://andrejzega.github.io/Renault-BezierCur
 - **Timeline (`index.html`)**: Bézier curves at Renault, from Bernstein's polynomials (1912) and Pierre Bézier's UNISURF to the 2021 logo.
 - **Logo with `bezierCurveTo()` (`js/logo.js`)**: The Renault logo drawn on a canvas, one `bezierCurveTo()` per edge.
 - **Logo with `<svg>`**: The same logo as an inline SVG path, also used in the navbar.
-- **Raster vs. vector**: A JPG and an SVG copy of the logo side by side, with a button that zooms into an edge to show the difference.
+- **Raster vs. vector**: A JPG and an SVG copy of the logo side by side, with a magnifier button that zooms into an edge to show the difference.
 - **Logo traced in GIMP (`img/logo/`)**: The original logo was outlined with the Paths tool in GIMP and exported as SVG and JPG.
+- **Navbar alerts (`js/navbar.js`)**: The example search and menu buttons open SweetAlert2 popups.
 - **Responsive Design**: Clean layout that adapts to both mobile and desktop screens.
 
 ---
@@ -46,6 +47,7 @@ Renault-BezierCurveDemo/
 │   └── ...                     # Timeline pictures and favicon
 ├── js/
 │   ├── logo.js                 # Logo drawn with bezierCurveTo() and the zoom button
+│   ├── navbar.js               # SweetAlert2 popups for the navbar buttons
 │   └── script.js               # Scroll-drawn Bézier curve (De Casteljau)
 └── index.html                  # Main page
 ```
@@ -57,6 +59,7 @@ Renault-BezierCurveDemo/
 - **HTML5** – Website structure, inline SVG
 - **CSS3** – Responsive layout, styling, zoom animation
 - **Vanilla JavaScript** – Canvas drawing with `bezierCurveTo()`, De Casteljau's algorithm
+- **SweetAlert2** – Popups for the navbar buttons
 - **GIMP** – Tracing the logo with the Paths tool
 
 ## Credits
