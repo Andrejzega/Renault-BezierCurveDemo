@@ -1,21 +1,13 @@
-// ---------- The Renault logo, drawn with bezierCurveTo ----------
-// The points come from the path traced in GIMP with the Paths tool
-// (exported as img/logo/renault-logo-gimp.svg).
-// bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y): two control points, then the end point.
-// The logo has only straight edges, so each control point sits on a corner
-// of the logo, and every Bézier curve comes out as a straight line.
-
 const logoCanvas = document.getElementById("logo-canvas");
 const logoCtx = logoCanvas.getContext("2d");
 
-// The traced logo is 1280 x 1684 units, the same size as the picture in GIMP.
 const LOGO_WIDTH = 1280;
 const LOGO_HEIGHT = 1684;
 
+// Points traced in GIMP. The logo has only straight edges, so every curve is a straight line.
 function drawLogo(ctx) {
   ctx.beginPath();
 
-  // First shape: the left and bottom part of the diamond.
   ctx.moveTo(448, 0);
   ctx.bezierCurveTo(448, 0, 576, 0, 576, 0);
   ctx.bezierCurveTo(576, 0, 127, 842, 127, 842);
@@ -30,7 +22,6 @@ function drawLogo(ctx) {
   ctx.bezierCurveTo(0, 842, 448, 0, 448, 0);
   ctx.closePath();
 
-  // Second shape: the top and right part of the diamond.
   ctx.moveTo(704, 0);
   ctx.bezierCurveTo(704, 0, 832, 0, 832, 0);
   ctx.bezierCurveTo(832, 0, 1280, 842, 1280, 842);
@@ -49,27 +40,17 @@ function drawLogo(ctx) {
   ctx.fill();
 }
 
-// The logo fills 80 % of the canvas height and sits in the middle.
 const scale = (logoCanvas.height * 0.8) / LOGO_HEIGHT;
 logoCtx.translate((logoCanvas.width - LOGO_WIDTH * scale) / 2, (logoCanvas.height - LOGO_HEIGHT * scale) / 2);
 logoCtx.scale(scale, scale);
 drawLogo(logoCtx);
 
 
-// ---------- Zoom button for the JPG and SVG logos ----------
-// The class "zoomed" makes CSS enlarge both logos 14 times (see style.css).
-
 const zoomRow = document.getElementById("zoom-row");
 const zoomButton = document.getElementById("zoom-button");
 
 zoomButton.addEventListener("click", function () {
-  zoomRow.classList.toggle("zoomed");
-
-  if (zoomRow.classList.contains("zoomed")) {
-    zoomButton.textContent = "Zoom out";
-    zoomButton.setAttribute("aria-pressed", "true");
-  } else {
-    zoomButton.textContent = "Zoom in on an edge";
-    zoomButton.setAttribute("aria-pressed", "false");
-  }
+  const zoomed = zoomRow.classList.toggle("zoomed");
+  zoomButton.setAttribute("aria-pressed", zoomed);
+  zoomButton.setAttribute("aria-label", zoomed ? "Zoom out" : "Zoom in on an edge");
 });
