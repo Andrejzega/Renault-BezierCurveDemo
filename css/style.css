@@ -1,6 +1,3 @@
-/* ---------- Fonts ---------- */
-/* osifont: technical lettering from engineering drawings (ISO 3098).
-   Literata: a book serif for the longer paragraphs. */
 @font-face {
   font-family: "osifont";
   src: url("fonts/osifont.woff2") format("woff2");
@@ -15,40 +12,30 @@
 }
 
 
-/* ---------- Settings ---------- */
-/* Only greys: the white line is the one bright thing on the page. */
 :root {
-  --background: #2a2c2e;   /* graphite, like a drawing board */
-  --sheet: #323538;        /* boxes that sit on the board */
-  --rule: #55595e;         /* borders and frames */
-  --grid: rgba(255, 255, 255, 0.04);
-  --grid-major: rgba(255, 255, 255, 0.08);
+  --background: black;
+  --sheet: #111111;
+  --rule: #333333;
+  --grid: rgba(255, 255, 255, 0.022);
+  --grid-major: rgba(255, 255, 255, 0.045);
   --text: #c6c9cc;
   --heading: #f4f4f2;
-  --muted: #8c9095;
-  --paper: white;          /* behind logos and diagrams */
+  --muted: #85898e;
+  --paper: white;
 
   --lettering: "osifont", "Arial Narrow", sans-serif;
   --body-font: "Literata", Georgia, serif;
 
   --navbar-height: 64px;
-
-  /* Width of each picture. The line runs through the middle of the
-     pictures, so narrower pictures move it closer to the sides. */
   --picture-width: 30%;
-
-  /* Empty space between articles, where the line turns.
-     Over 100vh means only one article fits on the screen at a time. */
   --turn-length: 110vh;
 }
 
 
-/* ---------- Page ---------- */
 * {
   box-sizing: border-box;
 }
 
-/* Graph paper: a fine 20px grid with a stronger line every 100px. */
 body {
   margin: 0;
   color: var(--text);
@@ -74,7 +61,6 @@ h2 {
 }
 
 main {
-  /* Sits above the canvas, so the line is drawn behind the content. */
   position: relative;
   max-width: 1800px;
   margin: 0 auto;
@@ -86,8 +72,6 @@ main {
   outline-offset: 3px;
 }
 
-
-/* ---------- Canvas with the line, fixed behind everything ---------- */
 #curve-canvas {
   position: fixed;
   top: 0;
@@ -97,7 +81,6 @@ main {
 }
 
 
-/* ---------- Navbar ---------- */
 .navbar {
   position: fixed;
   top: 0;
@@ -109,43 +92,50 @@ main {
   justify-content: space-between;
   height: var(--navbar-height);
   padding: 0 20px;
-  background: rgba(42, 44, 46, 0.9);
+  background: rgba(0, 0, 0, 0.85);
   border-bottom: 1px solid var(--rule);
 }
 
-.nav-button {
-  width: 44px;
-  height: 44px;
+.nav-button,
+.zoom-button {
   padding: 10px;
   background: none;
   border: 1px solid var(--rule);
   cursor: pointer;
 }
 
-.nav-button svg {
+.nav-button {
+  width: 44px;
+  height: 44px;
+}
+
+.nav-button svg,
+.zoom-button svg {
+  display: block;
   fill: none;
   stroke: var(--text);
   stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.nav-button:hover,
+.zoom-button:hover {
+  border-color: var(--heading);
 }
 
 .logo {
   height: 40px;
-  width: 31px; /* 40px * 1280 / 1684, the logo's own proportions */
+  width: 31px;
   fill: var(--heading);
 }
 
 
-/* ---------- Title and end ---------- */
-/* Same columns as .image-right: title on the left, and the start of
-   the line on the right, in line with the right-hand pictures. */
 .hero {
   display: grid;
   grid-template-columns: 1fr var(--picture-width);
   gap: 5%;
   align-items: center;
   align-content: center;
-  /* A full screen, so the start of the line sits just below the middle of
-     the screen and nothing is drawn until the visitor starts scrolling. */
   min-height: 100vh;
   padding-top: var(--navbar-height);
   margin-bottom: calc(var(--turn-length) - 50vh);
@@ -158,7 +148,7 @@ main {
 
 .hero h1 {
   font-size: 68px;
-  text-wrap: balance; /* splits a long title into lines of similar length */
+  text-wrap: balance;
 }
 
 .hero-lead {
@@ -167,19 +157,18 @@ main {
   font-size: 20px;
 }
 
-/* The title block: a small table of facts, framed like on a drawing. */
 .title-block {
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin: 0;
-  border: 1px solid var(--rule);
-  background: var(--sheet);
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
 }
 
 .title-block div {
   padding: 10px 14px;
-  border: 1px solid var(--rule);
-  margin: -1px 0 0 -1px; /* neighbouring borders overlap into one line */
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .title-block dt {
@@ -200,12 +189,10 @@ main {
   font-size: 15px;
 }
 
-/* As wide as a picture, so its middle is where the pictures' middle is. */
 .hero .marker {
   width: 100%;
 }
 
-/* An invisible point. The line starts and ends on these. */
 .marker {
   width: 0;
   height: 0;
@@ -216,7 +203,7 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 40px;
-  min-height: 60vh; /* lets the end of the line reach the middle of the screen */
+  min-height: 60vh;
   padding-top: 40px;
 }
 
@@ -228,7 +215,6 @@ main {
 }
 
 
-/* ---------- Articles ---------- */
 .entry {
   display: grid;
   gap: 5%;
@@ -240,7 +226,6 @@ main {
   grid-template-columns: var(--picture-width) 1fr;
 }
 
-/* Picture in the right column, text in the left one. */
 .image-right {
   grid-template-columns: 1fr var(--picture-width);
 }
@@ -263,19 +248,16 @@ main {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  color: var(--muted);
   background: var(--sheet);
   border: 1px solid var(--rule);
 }
 
-/* Photos are shown in grey like archive prints. Diagrams keep their colours,
-   because the colours explain them. */
 img.picture:not(.logo-image) {
   filter: grayscale(1);
 }
 
 .text {
-  max-width: 33em; /* about 65 characters per line */
+  max-width: 33em;
 }
 
 .text h2 {
@@ -292,28 +274,24 @@ img.picture:not(.logo-image) {
   font-weight: 600;
 }
 
-/* The year is the biggest thing in each article: it is what the timeline is ordered by. */
 .year {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   color: var(--muted);
   font-family: var(--lettering);
   font-size: 76px;
   line-height: 1;
 }
 
-.text .year {
-  margin-bottom: 8px;
-}
 
-
-/* ---------- Split: picture, text, picture ---------- */
 .split {
   grid-template-columns: var(--picture-width) 1fr var(--picture-width);
   gap: 0;
 }
 
 .split .text {
-  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0 32px;
   text-align: center;
 }
@@ -322,29 +300,21 @@ img.picture:not(.logo-image) {
   font-size: 44px;
 }
 
-/* Shows the pixels as sharp squares when the JPG is zoomed in. */
-.zoomed .raster {
-  image-rendering: pixelated;
-}
 
-
-/* ---------- Logos and the zoom demo ---------- */
-/* Logos are shown whole on white, instead of being cropped. */
 .logo-image {
   object-fit: contain;
   padding: 4%;
   background: var(--paper);
 }
 
-/* The JPG and the SVG copy of the logo. Anything zoomed past the edge is cut off. */
 .zoom-box {
   overflow: hidden;
   background: var(--paper);
 }
 
+/* The zoom goes into a point on the logo's outer left edge. */
 .zoom-target {
   height: 80%;
-  /* The point on the logo's outer left edge that the zoom goes into. */
   transform-origin: 17.5% 25%;
   transition: transform 0.8s;
 }
@@ -353,23 +323,20 @@ img.picture:not(.logo-image) {
   transform: scale(14);
 }
 
+.zoomed .raster {
+  image-rendering: pixelated;
+}
+
 .zoom-button {
-  margin-top: 12px;
-  padding: 12px 22px;
-  color: var(--heading);
-  font-family: var(--lettering);
-  font-size: 18px;
-  background: var(--sheet);
-  border: 1px solid var(--heading);
-  cursor: pointer;
+  width: 56px;
+  height: 56px;
+  margin-top: 8px;
 }
 
-.zoom-button:hover {
-  color: var(--background);
-  background: var(--heading);
+.zoomed .zoom-plus {
+  display: none;
 }
 
-/* Visitors who turned off animations get the zoom without the movement. */
 @media (prefers-reduced-motion: reduce) {
   .zoom-target {
     transition: none;
@@ -377,7 +344,49 @@ img.picture:not(.logo-image) {
 }
 
 
-/* ---------- Footer ---------- */
+.alert {
+  font-family: var(--body-font);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+}
+
+.alert .swal2-title {
+  font-family: var(--lettering);
+  font-weight: normal;
+}
+
+.alert .swal2-input {
+  color: var(--heading);
+  font-family: var(--body-font);
+  background: black;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.alert .swal2-input:focus {
+  border-color: var(--heading);
+  box-shadow: none;
+}
+
+.alert-button {
+  margin: 0 6px;
+  padding: 10px 24px;
+  color: black;
+  font-family: var(--lettering);
+  font-size: 17px;
+  background: var(--heading);
+  border: 1px solid var(--heading);
+  cursor: pointer;
+}
+
+.alert-button-quiet {
+  color: var(--heading);
+  background: none;
+  border-color: var(--rule);
+}
+
+
 .footer {
   position: relative;
   padding: 32px 20px;
@@ -399,15 +408,14 @@ img.picture:not(.logo-image) {
 }
 
 
-/* ---------- Phones: the text goes under the picture ---------- */
 @media (max-width: 820px) {
+  body {
+    font-size: 17px;
+  }
+
   .hero {
     grid-template-columns: 1fr;
     gap: 40px;
-  }
-
-  body {
-    font-size: 17px;
   }
 
   .hero h1 {
@@ -418,6 +426,11 @@ img.picture:not(.logo-image) {
     justify-self: start;
   }
 
+  .hero .marker {
+    width: calc(50% - 8px);
+    justify-self: end;
+  }
+
   .text h2 {
     font-size: 32px;
   }
@@ -426,18 +439,12 @@ img.picture:not(.logo-image) {
     font-size: 56px;
   }
 
-  .hero .marker {
-    width: calc(50% - 8px);
-    justify-self: end;
-  }
-
   .image-left,
   .image-right {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 
-  /* Half the width, so these pictures line up with the split pictures. */
   .picture {
     width: calc(50% - 8px);
   }
@@ -452,7 +459,7 @@ img.picture:not(.logo-image) {
     grid-row: 2;
   }
 
-  /* The line goes behind the text here, so the text needs a background. */
+  /* The line runs behind the text on phones. */
   .text {
     max-width: none;
     background: var(--background);
