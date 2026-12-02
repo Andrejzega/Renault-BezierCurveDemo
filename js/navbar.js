@@ -6,27 +6,15 @@ const alertBox = Swal.mixin({
   customClass: {
     popup: "alert",
     confirmButton: "alert-button",
-    cancelButton: "alert-button alert-button-quiet",
   },
 });
 
 document.getElementById("search-button").addEventListener("click", function () {
   alertBox.fire({
+    icon: "info",
     title: "Search",
-    input: "text",
-    inputPlaceholder: "Models, history, technology",
-    confirmButtonText: "Search",
-    showCancelButton: true,
-    cancelButtonText: "Cancel",
-  }).then(function (result) {
-    if (result.isConfirmed) {
-      alertBox.fire({
-        icon: "info",
-        title: "No results",
-        text: "Search is only an example on this page.",
-        confirmButtonText: "OK",
-      });
-    }
+    text: "Search is only an example on this page.",
+    confirmButtonText: "OK",
   });
 });
 

@@ -36,13 +36,11 @@ function drawLogo(ctx) {
   ctx.bezierCurveTo(256, 842, 704, 0, 704, 0);
   ctx.closePath();
 
-  ctx.fillStyle = "white";
+  ctx.fillStyle = "#f4f4f2";
   ctx.fill();
 }
 
-const scale = (logoCanvas.height * 0.8) / LOGO_HEIGHT;
-logoCtx.translate((logoCanvas.width - LOGO_WIDTH * scale) / 2, (logoCanvas.height - LOGO_HEIGHT * scale) / 2);
-logoCtx.scale(scale, scale);
+logoCtx.scale(logoCanvas.width / LOGO_WIDTH, logoCanvas.height / LOGO_HEIGHT);
 drawLogo(logoCtx);
 
 
