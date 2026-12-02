@@ -327,6 +327,42 @@ img.picture:not(.logo-image) {
   image-rendering: pixelated;
 }
 
+.car-canvas {
+  touch-action: none;
+}
+
+.colour-control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--lettering);
+}
+
+.colour-control input {
+  width: 220px;
+  height: 8px;
+  appearance: none;
+  background: linear-gradient(90deg, hsl(0 55% 38%), hsl(60 55% 38%), hsl(120 55% 38%), hsl(180 55% 38%), hsl(240 55% 38%), hsl(300 55% 38%), hsl(360 55% 38%));
+  border: 1px solid var(--rule);
+}
+
+.colour-control input::-webkit-slider-thumb {
+  width: 14px;
+  height: 24px;
+  appearance: none;
+  background: var(--heading);
+}
+
+.colour-control input::-moz-range-thumb {
+  width: 14px;
+  height: 24px;
+  background: var(--heading);
+  border: none;
+  border-radius: 0;
+}
+
 .zoom-button {
   width: 56px;
   height: 56px;
@@ -355,20 +391,6 @@ img.picture:not(.logo-image) {
   font-weight: normal;
 }
 
-.alert .swal2-input {
-  color: var(--heading);
-  font-family: var(--body-font);
-  background: black;
-  border: 1px solid var(--rule);
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.alert .swal2-input:focus {
-  border-color: var(--heading);
-  box-shadow: none;
-}
-
 .alert-button {
   margin: 0 6px;
   padding: 10px 24px;
@@ -380,11 +402,6 @@ img.picture:not(.logo-image) {
   cursor: pointer;
 }
 
-.alert-button-quiet {
-  color: var(--heading);
-  background: none;
-  border-color: var(--rule);
-}
 
 
 .footer {

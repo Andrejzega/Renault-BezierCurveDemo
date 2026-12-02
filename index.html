@@ -13,7 +13,7 @@
 
   <canvas id="curve-canvas"></canvas>
 
-  <header class="navbar">
+  <nav class="navbar">
     <button class="nav-button" id="search-button" type="button" aria-label="Search">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="10.5" cy="10.5" r="6.5"></circle>
@@ -21,9 +21,7 @@
       </svg>
     </button>
 
-    <svg class="logo" viewBox="0 0 1280 1684" role="img" aria-label="Renault logo">
-      <use href="#renault-logo-path"></use>
-    </svg>
+    <canvas class="logo" id="logo-canvas" width="62" height="80" role="img" aria-label="Renault logo"></canvas>
 
     <button class="nav-button" id="menu-button" type="button" aria-label="Menu">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -32,7 +30,7 @@
         <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
-  </header>
+  </nav>
 
   <!-- Each .curve-row is a stop on the line; two .curve-anchor elements in one row split it. -->
   <main>
@@ -152,29 +150,35 @@
     </article>
 
     <article class="entry image-left curve-row">
-      <canvas id="logo-canvas" class="picture curve-anchor" width="800" height="600"></canvas>
+      <canvas class="picture curve-anchor car-canvas" id="car-canvas" width="800" height="600" role="img" aria-label="Outline of the new Renault Twingo, drawn with Bézier curves"></canvas>
       <div class="text">
-        <p class="year">Today</p>
-        <h2>Still drawn in curves</h2>
-        <p>Every Renault today begins as curves in design software built on the maths Bézier published. The same curves shape the letters in every font and the graphics on every screen.</p>
-        <p>The diamond in this frame is drawn live from its points, edge by edge, just as Bézier's machines once drew the bodies of Renault's cars.</p>
+        <p class="year">2025</p>
+        <h2>The new Twingo</h2>
+        <p>Revealed in Paris in November 2025 and built in Novo Mesto, Slovenia, the Twingo E-Tech electric brings back the round headlamps and cheerful one-box shape of the 1993 original.</p>
+        <p>Its outline is made of Bézier curves, like the models Bézier's machines once milled. Move over the drawing to see its points, drag one to bend the bodywork, and pick a colour.</p>
+        <label class="colour-control">
+          Colour
+          <input type="range" id="car-colour" min="0" max="360" value="150">
+        </label>
       </div>
     </article>
 
     <section class="ending curve-row">
       <div class="marker curve-anchor"></div>
-      <p class="end-note">Every curve starts with four points.</p>
+      <p class="end-note">Renault. Drawn in curves since the 1960s.</p>
     </section>
 
   </main>
 
   <footer class="footer">
     <p><strong>Disclaimer:</strong> a fan-made demo. Not an official Renault website, and not affiliated with or endorsed by Renault.</p>
-    <p>Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0).</p>
+    <p>Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0). Twingo outline traced from a photo by Alexander Migl (CC BY-SA 4.0).</p>
+    <p>Made by Andrej Zega.</p>
   </footer>
 
   <script src="js/script.js"></script>
   <script src="js/logo.js"></script>
+  <script src="js/twingo.js"></script>
   <script src="js/navbar.js"></script>
 </body>
 </html>
