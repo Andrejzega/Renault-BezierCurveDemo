@@ -25,7 +25,7 @@ You can **[check out the website](https://andrejzega.github.io/Renault-BezierCur
 - **Logo with `<svg>`**: The same logo as an inline SVG path.
 - **Interactive logo (`js/diamond.js`)**: The same logo drawn large with `bezierCurveTo()`. Its corner points appear near the mouse, and dragging one bends the straight edges into curves before they spring back. A slider changes the colour.
 - **Raster vs. vector**: The original PNG logo and the SVG copy side by side, with a magnifier button that zooms into an edge to show the difference.
-- **Traced in GIMP (`img/logo/`)**: The original logo was outlined with the Paths tool in GIMP and exported as SVG. Its points are used in `js/logo.js` and the `<svg>` tag.
+- **Traced in GIMP**: The original logo was outlined with the Paths tool in GIMP. Its points are used in `js/logo.js` and the `<svg>` tag.
 - **Navbar alerts (`js/navbar.js`)**: The example search and menu buttons open SweetAlert2 popups.
 - **Responsive Design**: Clean layout that adapts to both mobile and desktop screens.
 
@@ -44,7 +44,7 @@ Renault-BezierCurveDemo/
 │   └── style.css               # Stylesheet for the layout and timeline
 ├── docs/                       # Contains documentation pictures for this README.md
 ├── img/
-│   ├── logo/                   # Original logo, GIMP project (.xcf) and its SVG export
+│   ├── logo/                   # Original logo
 │   └── ...                     # Timeline pictures and favicon
 ├── js/
 │   ├── diamond.js              # Interactive logo with draggable points
