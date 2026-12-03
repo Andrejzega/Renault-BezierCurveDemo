@@ -1,8 +1,6 @@
 // Traced in GIMP from img/twingo/twingo-original.jpg (see img/twingo/twingo.xcf).
 const CAR_SHAPES = [
   {
-    style: "paint",
-    closed: true,
     start: [106, 100],
     curves: [
       [132, 85, 173, 82, 214, 77],
@@ -35,8 +33,6 @@ const CAR_SHAPES = [
     ],
   },
   {
-    style: "glass",
-    closed: true,
     start: [245, 99],
     curves: [
       [245, 99, 314, 91, 352, 90],
@@ -50,8 +46,6 @@ const CAR_SHAPES = [
     ],
   },
   {
-    style: "glass",
-    closed: true,
     start: [98, 185],
     curves: [
       [98, 185, 105, 132, 118, 118],
@@ -62,88 +56,6 @@ const CAR_SHAPES = [
       [273, 226, 243, 220, 214, 215],
       [185, 210, 119, 201, 100, 196],
       [81, 191, 98, 185, 98, 185],
-    ],
-  },
-  {
-    style: "lamp",
-    closed: true,
-    start: [399, 323],
-    curves: [
-      [399, 323, 405, 293, 413, 286],
-      [421, 278, 433, 277, 446, 277],
-      [458, 278, 478, 282, 486, 289],
-      [495, 297, 496, 322, 496, 322],
-      [496, 322, 498, 338, 490, 342],
-      [482, 346, 461, 347, 447, 347],
-      [433, 347, 415, 346, 407, 342],
-      [399, 338, 399, 323, 399, 323],
-    ],
-  },
-  {
-    style: "lamp",
-    closed: true,
-    start: [698, 262],
-    curves: [
-      [698, 262, 710, 249, 718, 250],
-      [726, 250, 737, 256, 743, 264],
-      [749, 273, 753, 300, 753, 300],
-      [753, 300, 747, 313, 742, 316],
-      [737, 318, 728, 320, 722, 316],
-      [716, 312, 710, 301, 706, 292],
-      [702, 283, 698, 262, 698, 262],
-    ],
-  },
-  {
-    style: "paint",
-    closed: true,
-    start: [196, 192],
-    curves: [
-      [198, 186, 206, 178, 212, 175],
-      [218, 173, 227, 173, 232, 179],
-      [237, 185, 239, 214, 239, 214],
-      [239, 214, 257, 223, 257, 223],
-      [257, 223, 224, 224, 214, 222],
-      [204, 220, 200, 215, 197, 210],
-      [194, 205, 194, 198, 196, 192],
-    ],
-  },
-  {
-    style: "glass",
-    closed: true,
-    start: [432, 372],
-    curves: [
-      [440, 372, 455, 385, 456, 395],
-      [458, 405, 450, 426, 443, 431],
-      [437, 436, 422, 431, 417, 425],
-      [411, 419, 407, 404, 410, 395],
-      [412, 386, 425, 372, 432, 372],
-    ],
-  },
-  {
-    style: "line",
-    closed: false,
-    start: [314, 215],
-    curves: [
-      [314, 215, 313, 230, 343, 232],
-      [373, 233, 443, 229, 496, 225],
-      [549, 221, 662, 208, 662, 208],
-    ],
-  },
-  {
-    style: "line",
-    closed: false,
-    start: [518, 335],
-    curves: [
-      [518, 335, 699, 313, 699, 313],
-    ],
-  },
-  {
-    style: "line",
-    closed: false,
-    start: [443, 454],
-    curves: [
-      [443, 454, 552, 442, 604, 433],
-      [656, 424, 756, 400, 756, 400],
     ],
   },
 ];
@@ -164,7 +76,7 @@ function makePoint(x, y) {
   return { x: x, y: y, homeX: x, homeY: y, speedX: 0, speedY: 0, anchor: null };
 }
 
-// Each curve gets its own control points; the end of one curve is the start of the next.
+// Every shape is closed, so its last curve ends on its start point.
 const carPoints = [];
 for (const shape of CAR_SHAPES) {
   shape.start = makePoint(shape.start[0], shape.start[1]);
@@ -172,7 +84,7 @@ for (const shape of CAR_SHAPES) {
 
   let previous = shape.start;
   shape.curves = shape.curves.map(function (c, i) {
-    const last = shape.closed && i === shape.curves.length - 1;
+    const last = i === shape.curves.length - 1;
     const end = last ? shape.start : makePoint(c[4], c[5]);
     const curve = { cp1: makePoint(c[0], c[1]), cp2: makePoint(c[2], c[3]), end: end };
     curve.cp1.anchor = previous;
@@ -190,14 +102,6 @@ let mouse = null;
 let dragged = null;
 let settling = false;
 
-function shapePath(shape) {
-  carCtx.beginPath();
-  carCtx.moveTo(shape.start.x, shape.start.y);
-  for (const c of shape.curves) {
-    carCtx.bezierCurveTo(c.cp1.x, c.cp1.y, c.cp2.x, c.cp2.y, c.end.x, c.end.y);
-  }
-}
-
 function drawWheels() {
   for (const [x, y, rx, ry, tilt] of CAR_WHEELS) {
     carCtx.beginPath();
@@ -205,23 +109,22 @@ function drawWheels() {
     carCtx.fillStyle = "#1a1a1a";
     carCtx.fill();
     carCtx.stroke();
-    carCtx.beginPath();
-    carCtx.ellipse(x, y, rx * 0.6, ry * 0.6, tilt, 0, Math.PI * 2);
-    carCtx.stroke();
   }
 }
 
-function fillFor(style) {
-  if (style === "paint") {
-    return "hsl(" + colourSlider.value + ", 55%, 38%)";
+// The windows are cut out of the body as holes.
+function drawBody() {
+  carCtx.beginPath();
+  for (const shape of CAR_SHAPES) {
+    carCtx.moveTo(shape.start.x, shape.start.y);
+    for (const c of shape.curves) {
+      carCtx.bezierCurveTo(c.cp1.x, c.cp1.y, c.cp2.x, c.cp2.y, c.end.x, c.end.y);
+    }
+    carCtx.closePath();
   }
-  if (style === "glass") {
-    return "#0c0c0c";
-  }
-  if (style === "lamp") {
-    return "#2a2a2a";
-  }
-  return null;
+  carCtx.fillStyle = "hsl(" + colourSlider.value + ", 55%, 38%)";
+  carCtx.fill("evenodd");
+  carCtx.stroke();
 }
 
 function distanceToMouse(point) {
@@ -260,19 +163,7 @@ function drawCar() {
   carCtx.strokeStyle = "#f4f4f2";
   carCtx.lineWidth = 3;
   drawWheels();
-
-  for (const shape of CAR_SHAPES) {
-    shapePath(shape);
-    const fill = fillFor(shape.style);
-    if (fill) {
-      carCtx.closePath();
-      carCtx.fillStyle = fill;
-      carCtx.fill();
-    }
-    carCtx.lineWidth = shape.style === "lamp" ? 8 : 3;
-    carCtx.stroke();
-  }
-
+  drawBody();
   drawPoints();
 }
 
@@ -304,8 +195,8 @@ function settle() {
     if (point === dragged) {
       continue;
     }
-    point.speedX = (point.speedX + (point.homeX - point.x) * 0.12) * 0.82;
-    point.speedY = (point.speedY + (point.homeY - point.y) * 0.12) * 0.82;
+    point.speedX = (point.speedX + (point.homeX - point.x) * 0.035) * 0.92;
+    point.speedY = (point.speedY + (point.homeY - point.y) * 0.035) * 0.92;
     point.x += point.speedX;
     point.y += point.speedY;
     if (Math.abs(point.homeX - point.x) + Math.abs(point.homeY - point.y) + Math.abs(point.speedX) + Math.abs(point.speedY) > 0.2) {
