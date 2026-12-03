@@ -4,38 +4,23 @@ const logoCtx = logoCanvas.getContext("2d");
 const LOGO_WIDTH = 1280;
 const LOGO_HEIGHT = 1684;
 
-// Points traced in GIMP. The logo has only straight edges, so every curve is a straight line.
+// Corners traced in GIMP. The edges are straight, so every curve's control points sit on its own corners.
+const LOGO_SHAPES = [
+  [[448, 0], [576, 0], [127, 842], [512, 1561], [896, 842], [671, 421], [735, 302], [1022, 842], [576, 1684], [448, 1684], [0, 842]],
+  [[704, 0], [832, 0], [1280, 842], [832, 1684], [704, 1684], [1153, 842], [768, 123], [384, 842], [608, 1263], [544, 1382], [256, 842]],
+];
+
 function drawLogo(ctx) {
   ctx.beginPath();
-
-  ctx.moveTo(448, 0);
-  ctx.bezierCurveTo(448, 0, 576, 0, 576, 0);
-  ctx.bezierCurveTo(576, 0, 127, 842, 127, 842);
-  ctx.bezierCurveTo(127, 842, 512, 1561, 512, 1561);
-  ctx.bezierCurveTo(512, 1561, 896, 842, 896, 842);
-  ctx.bezierCurveTo(896, 842, 671, 421, 671, 421);
-  ctx.bezierCurveTo(671, 421, 735, 302, 735, 302);
-  ctx.bezierCurveTo(735, 302, 1022, 842, 1022, 842);
-  ctx.bezierCurveTo(1022, 842, 576, 1684, 576, 1684);
-  ctx.bezierCurveTo(576, 1684, 448, 1684, 448, 1684);
-  ctx.bezierCurveTo(448, 1684, 0, 842, 0, 842);
-  ctx.bezierCurveTo(0, 842, 448, 0, 448, 0);
-  ctx.closePath();
-
-  ctx.moveTo(704, 0);
-  ctx.bezierCurveTo(704, 0, 832, 0, 832, 0);
-  ctx.bezierCurveTo(832, 0, 1280, 842, 1280, 842);
-  ctx.bezierCurveTo(1280, 842, 832, 1684, 832, 1684);
-  ctx.bezierCurveTo(832, 1684, 704, 1684, 704, 1684);
-  ctx.bezierCurveTo(704, 1684, 1153, 842, 1153, 842);
-  ctx.bezierCurveTo(1153, 842, 768, 123, 768, 123);
-  ctx.bezierCurveTo(768, 123, 384, 842, 384, 842);
-  ctx.bezierCurveTo(384, 842, 608, 1263, 608, 1263);
-  ctx.bezierCurveTo(608, 1263, 544, 1382, 544, 1382);
-  ctx.bezierCurveTo(544, 1382, 256, 842, 256, 842);
-  ctx.bezierCurveTo(256, 842, 704, 0, 704, 0);
-  ctx.closePath();
-
+  for (const shape of LOGO_SHAPES) {
+    ctx.moveTo(shape[0][0], shape[0][1]);
+    for (let i = 0; i < shape.length; i++) {
+      const from = shape[i];
+      const to = shape[(i + 1) % shape.length];
+      ctx.bezierCurveTo(from[0], from[1], to[0], to[1], to[0], to[1]);
+    }
+    ctx.closePath();
+  }
   ctx.fillStyle = "#f4f4f2";
   ctx.fill();
 }
