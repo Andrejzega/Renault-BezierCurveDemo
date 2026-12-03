@@ -84,16 +84,44 @@ function getCurves() {
 }
 
 
+// An ellipse made of four Bézier curves. 0.5523 is how far the control points reach for a round quarter.
+function bezierEllipse(context, x, y, rx, ry, angle) {
+  const k = 0.5523;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+
+  function at(u, v) {
+    return { x: x + u * rx * cos - v * ry * sin, y: y + u * rx * sin + v * ry * cos };
+  }
+
+  const quarters = [
+    [1, k, k, 1, 0, 1],
+    [-k, 1, -1, k, -1, 0],
+    [-1, -k, -k, -1, 0, -1],
+    [k, -1, 1, -k, 1, 0],
+  ];
+
+  const start = at(1, 0);
+  context.moveTo(start.x, start.y);
+  for (const q of quarters) {
+    const c1 = at(q[0], q[1]);
+    const c2 = at(q[2], q[3]);
+    const end = at(q[4], q[5]);
+    context.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, end.x, end.y);
+  }
+  context.closePath();
+}
+
 function drawDot(point, size, color) {
   ctx.beginPath();
-  ctx.arc(point.x, point.y, size / 2, 0, Math.PI * 2);
+  bezierEllipse(ctx, point.x, point.y, size / 2, size / 2, 0);
   ctx.fillStyle = color;
   ctx.fill();
 }
 
 function drawRing(point, size, color) {
   ctx.beginPath();
-  ctx.arc(point.x, point.y, size / 2, 0, Math.PI * 2);
+  bezierEllipse(ctx, point.x, point.y, size / 2, size / 2, 0);
   ctx.strokeStyle = color;
   ctx.lineWidth = 2;
   ctx.stroke();

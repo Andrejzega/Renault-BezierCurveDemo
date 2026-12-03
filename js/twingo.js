@@ -119,7 +119,7 @@ let settling = false;
 function drawWheels() {
   for (const [x, y, rx, ry, tilt] of CAR_WHEELS) {
     carCtx.beginPath();
-    carCtx.ellipse(x, y, rx, ry, tilt, 0, Math.PI * 2);
+    bezierEllipse(carCtx, x, y, rx, ry, tilt);
     carCtx.fillStyle = "#1a1a1a";
     carCtx.fill();
     carCtx.stroke();
@@ -154,7 +154,7 @@ function drawPoints() {
     }
     carCtx.globalAlpha = opacity;
     carCtx.beginPath();
-    carCtx.arc(point.x, point.y, 10, 0, Math.PI * 2);
+    bezierEllipse(carCtx, point.x, point.y, 10, 10, 0);
     carCtx.fillStyle = "white";
     carCtx.fill();
   }
