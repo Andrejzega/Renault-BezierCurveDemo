@@ -209,9 +209,12 @@ main {
 
 .end-note {
   margin: 0;
-  color: var(--muted);
+  color: var(--heading);
   font-family: var(--lettering);
-  font-size: 18px;
+  font-size: 52px;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
 }
 
 
@@ -437,6 +440,10 @@ img.picture:not(.logo-image) {
 
   .hero h1 {
     font-size: 44px;
+  }
+
+  .end-note {
+    font-size: 34px;
   }
 
   .hero-text {
