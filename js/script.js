@@ -2,8 +2,6 @@ const CONFIG = {
   lineColor: "white",
   lineWidth: 4,
   pointColor: "#aaaaaa",
-  handleColor: "#aaaaaa",
-  guideColor: "#4a4a4a",
   pointSize: 10,
   tipHeight: 0.5,
   anchorGap: 16,
@@ -29,7 +27,7 @@ function splitCurve(curve, t) {
   const d = lerp(a, b, t);
   const e = lerp(b, c, t);
   const tip = lerp(d, e, t);
-  return { a: a, b: b, c: c, d: d, e: e, tip: tip };
+  return { a: a, d: d, tip: tip };
 }
 
 function makeCurve(start, end) {
@@ -86,22 +84,6 @@ function getCurves() {
 }
 
 
-function drawLine(points, color, dashed) {
-  ctx.beginPath();
-  ctx.moveTo(points[0].x, points[0].y);
-  for (let i = 1; i < points.length; i++) {
-    ctx.lineTo(points[i].x, points[i].y);
-  }
-  if (dashed) {
-    ctx.setLineDash([6, 6]);
-  } else {
-    ctx.setLineDash([]);
-  }
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1;
-  ctx.stroke();
-}
-
 function drawDot(point, size, color) {
   ctx.beginPath();
   ctx.arc(point.x, point.y, size / 2, 0, Math.PI * 2);
@@ -112,7 +94,6 @@ function drawDot(point, size, color) {
 function drawRing(point, size, color) {
   ctx.beginPath();
   ctx.arc(point.x, point.y, size / 2, 0, Math.PI * 2);
-  ctx.setLineDash([]);
   ctx.strokeStyle = color;
   ctx.lineWidth = 2;
   ctx.stroke();
@@ -136,20 +117,9 @@ function draw() {
 
     const s = splitCurve(curve, t);
 
-    if (t < 1) {
-      drawLine([curve.p0, curve.p1, curve.p2, curve.p3], CONFIG.guideColor, true);
-      drawLine([s.a, s.b, s.c], CONFIG.guideColor, false);
-      drawLine([s.d, s.e], CONFIG.guideColor, false);
-      drawLine([curve.p0, s.a], CONFIG.handleColor, false);
-      drawLine([s.tip, s.d], CONFIG.handleColor, false);
-      drawDot(s.a, 6, CONFIG.handleColor);
-      drawDot(s.d, 6, CONFIG.handleColor);
-    }
-
     ctx.beginPath();
     ctx.moveTo(curve.p0.x, curve.p0.y);
     ctx.bezierCurveTo(s.a.x, s.a.y, s.d.x, s.d.y, s.tip.x, s.tip.y);
-    ctx.setLineDash([]);
     ctx.strokeStyle = CONFIG.lineColor;
     ctx.lineWidth = CONFIG.lineWidth;
     ctx.stroke();
