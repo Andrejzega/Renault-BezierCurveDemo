@@ -23,7 +23,7 @@ You can **[check out the website](https://andrejzega.github.io/Renault-BezierCur
 - **Timeline (`index.html`)**: Bézier curves at Renault, from Bernstein's polynomials (1912) and Pierre Bézier's UNISURF to the 2021 logo and the 2025 Twingo.
 - **Logo with `bezierCurveTo()` (`js/logo.js`)**: The Renault logo in the navbar is drawn on a canvas, one `bezierCurveTo()` per edge.
 - **Logo with `<svg>`**: The same logo as an inline SVG path.
-- **Interactive Twingo (`js/twingo.js`)**: An outline of the new Renault Twingo made of real Bézier curves. Control points appear near the mouse, can be dragged and bounce back when let go, and a slider changes the paint colour.
+- **Interactive Twingo (`js/twingo.js`)**: An outline of the new Renault Twingo made of real Bézier curves. Points on the outline appear near the mouse, can be dragged and bounce back when let go, and a slider changes the paint colour.
 - **Raster vs. vector**: A JPG and an SVG copy of the logo side by side, with a magnifier button that zooms into an edge to show the difference.
 - **Traced in GIMP (`img/logo/`, `img/twingo/`)**: The original logo and a photo of the Twingo were outlined with the Paths tool in GIMP and exported as SVG (and JPG for the logo).
 - **Navbar alerts (`js/navbar.js`)**: The example search and menu buttons open SweetAlert2 popups.
