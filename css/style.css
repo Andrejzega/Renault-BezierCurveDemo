@@ -1,13 +1,8 @@
 @font-face {
-  font-family: "osifont";
-  src: url("fonts/osifont.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Literata";
-  src: url("fonts/literata.woff2") format("woff2");
+  font-family: "Mona Sans";
+  src: url("fonts/mona-sans.woff2") format("woff2");
   font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: swap;
 }
 
@@ -23,8 +18,8 @@
   --muted: #85898e;
   --paper: white;
 
-  --lettering: "osifont", "Arial Narrow", sans-serif;
-  --body-font: "Literata", Georgia, serif;
+  --lettering: "Mona Sans", Arial, sans-serif;
+  --body-font: "Mona Sans", Arial, sans-serif;
 
   --navbar-height: 64px;
   --picture-width: 30%;
@@ -40,8 +35,8 @@ body {
   margin: 0;
   color: var(--text);
   font-family: var(--body-font);
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: 17px;
+  line-height: 1.65;
   background-color: var(--background);
   background-image:
     linear-gradient(var(--grid-major) 1px, transparent 1px),
@@ -56,7 +51,9 @@ h2 {
   margin: 0;
   color: var(--heading);
   font-family: var(--lettering);
-  font-weight: normal;
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
   line-height: 1.1;
 }
 
@@ -211,7 +208,9 @@ main {
   margin: 0;
   color: var(--heading);
   font-family: var(--lettering);
-  font-size: 52px;
+  font-weight: 600;
+  font-stretch: 125%;
+  font-size: 48px;
   line-height: 1.1;
   text-align: center;
   text-wrap: balance;
@@ -265,7 +264,7 @@ img.picture:not(.logo-image) {
 
 .text h2 {
   margin-bottom: 16px;
-  font-size: 40px;
+  font-size: 34px;
 }
 
 .text p {
@@ -281,6 +280,8 @@ img.picture:not(.logo-image) {
   margin: 0 0 8px;
   color: var(--muted);
   font-family: var(--lettering);
+  font-weight: 300;
+  font-stretch: 125%;
   font-size: 76px;
   line-height: 1;
 }
@@ -391,7 +392,8 @@ img.picture:not(.logo-image) {
 
 .alert .swal2-title {
   font-family: var(--lettering);
-  font-weight: normal;
+  font-weight: 600;
+  font-stretch: 125%;
 }
 
 .alert-button {
@@ -439,11 +441,11 @@ img.picture:not(.logo-image) {
   }
 
   .hero h1 {
-    font-size: 44px;
+    font-size: 40px;
   }
 
   .end-note {
-    font-size: 34px;
+    font-size: 30px;
   }
 
   .hero-text {
@@ -456,7 +458,7 @@ img.picture:not(.logo-image) {
   }
 
   .text h2 {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .year {
