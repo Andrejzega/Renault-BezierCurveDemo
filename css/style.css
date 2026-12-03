@@ -292,6 +292,7 @@ img.picture:not(.logo-image) {
 }
 
 .split .text {
+  justify-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -312,7 +313,15 @@ img.picture:not(.logo-image) {
 
 .zoom-box {
   overflow: hidden;
-  background: var(--paper);
+  background: var(--background);
+}
+
+.zoom-box svg {
+  fill: var(--heading);
+}
+
+.zoom-box img {
+  filter: invert(1) brightness(1.1);
 }
 
 /* The zoom goes into a point on the logo's outer left edge. */
@@ -323,7 +332,7 @@ img.picture:not(.logo-image) {
 }
 
 .zoomed .zoom-target {
-  transform: scale(14);
+  transform: scale(40);
 }
 
 .zoomed .raster {
