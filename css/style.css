@@ -339,8 +339,9 @@ img.picture:not(.logo-image) {
   image-rendering: pixelated;
 }
 
-.car-canvas {
+.diamond-canvas {
   touch-action: none;
+  background: var(--background);
 }
 
 .colour-control {
@@ -356,7 +357,7 @@ img.picture:not(.logo-image) {
   width: 220px;
   height: 8px;
   appearance: none;
-  background: linear-gradient(90deg, hsl(0 55% 38%), hsl(60 55% 38%), hsl(120 55% 38%), hsl(180 55% 38%), hsl(240 55% 38%), hsl(300 55% 38%), hsl(360 55% 38%));
+  background: linear-gradient(90deg, hsl(0 85% 55%), hsl(60 85% 55%), hsl(120 85% 55%), hsl(180 85% 55%), hsl(240 85% 55%), hsl(300 85% 55%), hsl(360 85% 55%));
   border: 1px solid var(--rule);
 }
 

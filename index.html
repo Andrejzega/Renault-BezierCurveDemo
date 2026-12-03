@@ -119,9 +119,8 @@
         <img class="zoom-target raster" src="img/logo/renault-logo-original.png" alt="The Renault diamond logo as a PNG image">
       </div>
       <div class="text">
-        <p class="year">2021</p>
-        <h2>A diamond made of points</h2>
-        <p>Renault's flat diamond was designed for a digital age. Stored as Bézier points, it looks the same on a phone screen, a showroom wall and the nose of a car.</p>
+        <p class="year">Sharp at any size</p>
+        <h2>Points, not pixels</h2>
         <p><strong>Left:</strong> the original logo image, made of pixels. Up close, the edge breaks into steps.</p>
         <p><strong>Right:</strong> the logo as Bézier points. It stays crisp however close you look.</p>
         <button class="zoom-button" id="zoom-button" type="button" aria-label="Zoom in on an edge" aria-pressed="false">
@@ -141,15 +140,15 @@
     </article>
 
     <article class="entry image-left curve-row">
-      <canvas class="picture curve-anchor car-canvas" id="car-canvas" width="800" height="600" role="img" aria-label="Outline of the new Renault Twingo, drawn with Bézier curves"></canvas>
+      <canvas class="picture curve-anchor diamond-canvas" id="diamond-canvas" width="800" height="600" role="img" aria-label="The Renault diamond logo, drawn with Bézier curves"></canvas>
       <div class="text">
-        <p class="year">2025</p>
-        <h2>The new Twingo</h2>
-        <p>Revealed in Paris in November 2025 and built in Novo Mesto, Slovenia, the Twingo E-Tech electric brings back the round headlamps and cheerful one-box shape of the 1993 original.</p>
-        <p>Its outline is made of Bézier curves, like the models Bézier's machines once milled. Move over the drawing to see its points, drag one to bend the bodywork, and pick a colour.</p>
+        <p class="year">2021</p>
+        <h2>A diamond made of points</h2>
+        <p>Renault's flat diamond was designed for a digital age. It is stored as Bézier points, so it looks the same on a phone screen, a showroom wall and the nose of a car.</p>
+        <p>Even its straight edges are Bézier curves, with the control points laid on the corners. Move over the diamond to see its points, drag one to bend the edges, and pick a colour.</p>
         <label class="colour-control">
           Colour
-          <input type="range" id="car-colour" min="0" max="360" value="150">
+          <input type="range" id="diamond-colour" min="0" max="360" value="45">
         </label>
       </div>
     </article>
@@ -163,13 +162,13 @@
 
   <footer class="footer">
     <p><strong>Disclaimer:</strong> a fan-made demo. Not an official Renault website, and not affiliated with or endorsed by Renault.</p>
-    <p>Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0). Twingo outline traced from a photo by Alexander Migl (CC BY-SA 4.0).</p>
+    <p>Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0).</p>
     <p>Made by Andrej Zega.</p>
   </footer>
 
   <script src="js/script.js"></script>
   <script src="js/logo.js"></script>
-  <script src="js/twingo.js"></script>
+  <script src="js/diamond.js"></script>
   <script src="js/navbar.js"></script>
 </body>
 </html>
