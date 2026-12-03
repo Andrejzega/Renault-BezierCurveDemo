@@ -48,7 +48,7 @@ The logo and the Twingo were outlined with the Paths tool in GIMP. The points of
 ```text
 Renault-BezierCurveDemo/
 ├── css/
-│   ├── fonts/                  # osifont and Literata web fonts
+│   ├── fonts/                  # Mona Sans web font
 │   └── style.css               # Stylesheet for the layout and timeline
 ├── docs/                       # Contains documentation pictures for this README.md
 ├── img/
@@ -76,4 +76,4 @@ Renault-BezierCurveDemo/
 ## Credits
 
 - Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0), Renault Twingo E-Tech by Alexander Migl (CC BY-SA 4.0).
-- Fonts: [osifont](https://github.com/hikikomori82/osifont) (LGPL 3 with font exception) and [Literata](https://github.com/googlefonts/literata) (SIL Open Font License).
+- Font: [Mona Sans](https://github.com/github/mona-sans) (SIL Open Font License).
