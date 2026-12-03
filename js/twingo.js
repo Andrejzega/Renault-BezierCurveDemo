@@ -98,6 +98,20 @@ for (const shape of CAR_SHAPES) {
   });
 }
 
+const anchors = carPoints.filter(function (point) {
+  return !point.anchor;
+});
+
+// Control points stay hidden and move with their anchor.
+function followAnchors() {
+  for (const point of carPoints) {
+    if (point.anchor) {
+      point.x = point.anchor.x + point.homeX - point.anchor.homeX;
+      point.y = point.anchor.y + point.homeY - point.anchor.homeY;
+    }
+  }
+}
+
 let mouse = null;
 let dragged = null;
 let settling = false;
@@ -132,7 +146,7 @@ function distanceToMouse(point) {
 }
 
 function drawPoints() {
-  for (const point of carPoints) {
+  for (const point of anchors) {
     const distance = mouse ? distanceToMouse(point) : Infinity;
     const opacity = point === dragged ? 1 : 1 - distance / HOVER_RADIUS;
     if (opacity <= 0) {
@@ -140,20 +154,9 @@ function drawPoints() {
     }
     carCtx.globalAlpha = opacity;
     carCtx.beginPath();
-    if (point.anchor) {
-      carCtx.moveTo(point.anchor.x, point.anchor.y);
-      carCtx.lineTo(point.x, point.y);
-      carCtx.lineWidth = 2;
-      carCtx.stroke();
-      carCtx.beginPath();
-      carCtx.arc(point.x, point.y, 8, 0, Math.PI * 2);
-      carCtx.lineWidth = 3;
-      carCtx.stroke();
-    } else {
-      carCtx.arc(point.x, point.y, 10, 0, Math.PI * 2);
-      carCtx.fillStyle = "white";
-      carCtx.fill();
-    }
+    carCtx.arc(point.x, point.y, 10, 0, Math.PI * 2);
+    carCtx.fillStyle = "white";
+    carCtx.fill();
   }
   carCtx.globalAlpha = 1;
 }
@@ -162,6 +165,7 @@ function drawCar() {
   carCtx.clearRect(0, 0, carCanvas.width, carCanvas.height);
   carCtx.strokeStyle = "#f4f4f2";
   carCtx.lineWidth = 3;
+  followAnchors();
   drawWheels();
   drawBody();
   drawPoints();
@@ -178,7 +182,7 @@ function toCanvas(event) {
 function closestPoint() {
   let best = null;
   let bestDistance = GRAB_RADIUS;
-  for (const point of carPoints) {
+  for (const point of anchors) {
     const distance = distanceToMouse(point);
     if (distance < bestDistance) {
       best = point;
@@ -188,15 +192,15 @@ function closestPoint() {
   return best;
 }
 
-// A spring pulls every point back home and overshoots a little, so it bounces.
+// A spring pulls every point back home, overshooting once before it settles.
 function settle() {
   let moving = false;
-  for (const point of carPoints) {
+  for (const point of anchors) {
     if (point === dragged) {
       continue;
     }
-    point.speedX = (point.speedX + (point.homeX - point.x) * 0.035) * 0.92;
-    point.speedY = (point.speedY + (point.homeY - point.y) * 0.035) * 0.92;
+    point.speedX = (point.speedX + (point.homeX - point.x) * 0.035) * 0.82;
+    point.speedY = (point.speedY + (point.homeY - point.y) * 0.035) * 0.82;
     point.x += point.speedX;
     point.y += point.speedY;
     if (Math.abs(point.homeX - point.x) + Math.abs(point.homeY - point.y) + Math.abs(point.speedX) + Math.abs(point.speedY) > 0.2) {
