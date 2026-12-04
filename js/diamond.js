@@ -23,7 +23,6 @@ let mouse = null;
 let dragged = null;
 let settling = false;
 
-// The control points stay on the corners' home spots, so a dragged corner bends its straight edges into curves.
 function drawDiamond() {
   diamondCtx.clearRect(0, 0, diamondCanvas.width, diamondCanvas.height);
 
@@ -83,7 +82,6 @@ function closestCorner() {
   return best;
 }
 
-// A spring pulls every corner back home, overshooting once before it settles.
 function settle() {
   let moving = false;
   for (const corner of corners) {

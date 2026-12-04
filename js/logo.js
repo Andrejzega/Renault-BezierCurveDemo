@@ -4,7 +4,6 @@ const logoCtx = logoCanvas.getContext("2d");
 const LOGO_WIDTH = 1280;
 const LOGO_HEIGHT = 1684;
 
-// Corners traced in GIMP. The edges are straight, so every curve's control points sit on its own corners.
 const LOGO_SHAPES = [
   [[448, 0], [576, 0], [127, 842], [512, 1561], [896, 842], [671, 421], [735, 302], [1022, 842], [576, 1684], [448, 1684], [0, 842]],
   [[704, 0], [832, 0], [1280, 842], [832, 1684], [704, 1684], [1153, 842], [768, 123], [384, 842], [608, 1263], [544, 1382], [256, 842]],

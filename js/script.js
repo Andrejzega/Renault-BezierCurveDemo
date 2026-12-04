@@ -19,7 +19,6 @@ function lerp(a, b, t) {
   };
 }
 
-// De Casteljau's algorithm: tip is the point on the curve at t.
 function splitCurve(curve, t) {
   const a = lerp(curve.p0, curve.p1, t);
   const b = lerp(curve.p1, curve.p2, t);
@@ -84,7 +83,6 @@ function getCurves() {
 }
 
 
-// An ellipse made of four Bézier curves. 0.5523 is how far the control points reach for a round quarter.
 function bezierEllipse(context, x, y, rx, ry, angle) {
   const k = 0.5523;
   const cos = Math.cos(angle);

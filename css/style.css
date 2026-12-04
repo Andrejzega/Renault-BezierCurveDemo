@@ -324,7 +324,6 @@ img.picture:not(.logo-image) {
   filter: invert(1) brightness(1.1);
 }
 
-/* The zoom goes into a point on the logo's outer left edge. */
 .zoom-target {
   height: 80%;
   transform-origin: 17.5% 25%;
@@ -494,7 +493,6 @@ img.picture:not(.logo-image) {
     grid-row: 2;
   }
 
-  /* The line runs behind the text on phones. */
   .text {
     max-width: none;
     background: var(--background);
