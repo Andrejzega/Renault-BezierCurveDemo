@@ -1,172 +1,214 @@
-const CONFIG = {
-  lineColor: "white",
-  lineWidth: 4,
-  pointColor: "#aaaaaa",
-  pointSize: 10,
-  tipHeight: 0.5,
-  anchorGap: 16,
-  cornerSharpness: 0.85,
-};
+const LOGO = [
+  [[448, 0], [576, 0], [127, 842], [512, 1561], [896, 842], [671, 421], [735, 302], [1022, 842], [576, 1684], [448, 1684], [0, 842]],
+  [[704, 0], [832, 0], [1280, 842], [832, 1684], [704, 1684], [1153, 842], [768, 123], [384, 842], [608, 1263], [544, 1382], [256, 842]],
+];
 
-const canvas = document.getElementById("curve-canvas");
-const ctx = canvas.getContext("2d");
-
-
-function lerp(a, b, t) {
-  return {
-    x: a.x + (b.x - a.x) * t,
-    y: a.y + (b.y - a.y) * t,
-  };
+function circle(ctx, x, y, r) {
+  const k = 0.5523 * r;
+  ctx.moveTo(x + r, y);
+  ctx.bezierCurveTo(x + r, y + k, x + k, y + r, x, y + r);
+  ctx.bezierCurveTo(x - k, y + r, x - r, y + k, x - r, y);
+  ctx.bezierCurveTo(x - r, y - k, x - k, y - r, x, y - r);
+  ctx.bezierCurveTo(x + k, y - r, x + r, y - k, x + r, y);
 }
 
-function splitCurve(curve, t) {
-  const a = lerp(curve.p0, curve.p1, t);
-  const b = lerp(curve.p1, curve.p2, t);
-  const c = lerp(curve.p2, curve.p3, t);
-  const d = lerp(a, b, t);
-  const e = lerp(b, c, t);
-  const tip = lerp(d, e, t);
-  return { a: a, d: d, tip: tip };
+function makeLogo(scale, left, top) {
+  return LOGO.map(function (shape) {
+    return shape.map(function (corner) {
+      const x = left + corner[0] * scale;
+      const y = top + corner[1] * scale;
+      return { x: x, y: y, homeX: x, homeY: y, speedX: 0, speedY: 0 };
+    });
+  });
 }
 
-function makeCurve(start, end) {
-  const reach = (end.y - start.y) * CONFIG.cornerSharpness;
-  return {
-    p0: start,
-    p1: { x: start.x, y: start.y + reach },
-    p2: { x: end.x, y: end.y - reach },
-    p3: end,
-  };
-}
-
-function getProgress(curve, tipY) {
-  const t = (tipY - curve.p0.y) / (curve.p3.y - curve.p0.y);
-  if (t < 0) {
-    return 0;
-  }
-  if (t > 1) {
-    return 1;
-  }
-  return t;
-}
-
-
-function topOf(element) {
-  const box = element.getBoundingClientRect();
-  return { x: box.left + box.width / 2, y: box.top - CONFIG.anchorGap };
-}
-
-function bottomOf(element) {
-  const box = element.getBoundingClientRect();
-  return { x: box.left + box.width / 2, y: box.bottom + CONFIG.anchorGap };
-}
-
-function getCurves() {
-  const rows = document.querySelectorAll(".curve-row");
-  const curves = [];
-
-  for (let i = 0; i < rows.length; i++) {
-    const anchors = rows[i].querySelectorAll(".curve-anchor");
-
-    for (const anchor of anchors) {
-      curves.push(makeCurve(topOf(anchor), bottomOf(anchor)));
-
-      if (i + 1 < rows.length) {
-        const nextAnchors = rows[i + 1].querySelectorAll(".curve-anchor");
-        for (const next of nextAnchors) {
-          curves.push(makeCurve(bottomOf(anchor), topOf(next)));
-        }
-      }
+function drawLogo(ctx, logo, color) {
+  ctx.beginPath();
+  for (const shape of logo) {
+    ctx.moveTo(shape[0].x, shape[0].y);
+    for (let i = 0; i < shape.length; i++) {
+      const from = shape[i];
+      const to = shape[(i + 1) % shape.length];
+      ctx.bezierCurveTo(from.homeX, from.homeY, to.homeX, to.homeY, to.x, to.y);
     }
   }
-  return curves;
-}
-
-
-function bezierEllipse(context, x, y, rx, ry, angle) {
-  const k = 0.5523;
-  const cos = Math.cos(angle);
-  const sin = Math.sin(angle);
-
-  function at(u, v) {
-    return { x: x + u * rx * cos - v * ry * sin, y: y + u * rx * sin + v * ry * cos };
-  }
-
-  const quarters = [
-    [1, k, k, 1, 0, 1],
-    [-k, 1, -1, k, -1, 0],
-    [-1, -k, -k, -1, 0, -1],
-    [k, -1, 1, -k, 1, 0],
-  ];
-
-  const start = at(1, 0);
-  context.moveTo(start.x, start.y);
-  for (const q of quarters) {
-    const c1 = at(q[0], q[1]);
-    const c2 = at(q[2], q[3]);
-    const end = at(q[4], q[5]);
-    context.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, end.x, end.y);
-  }
-  context.closePath();
-}
-
-function drawDot(point, size, color) {
-  ctx.beginPath();
-  bezierEllipse(ctx, point.x, point.y, size / 2, size / 2, 0);
   ctx.fillStyle = color;
   ctx.fill();
 }
 
-function drawRing(point, size, color) {
-  ctx.beginPath();
-  bezierEllipse(ctx, point.x, point.y, size / 2, size / 2, 0);
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
-  ctx.stroke();
+
+const curveCanvas = document.getElementById("curve-canvas");
+const curveCtx = curveCanvas.getContext("2d");
+
+function mix(a, b, t) {
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
 }
 
-
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  const tipY = canvas.height * CONFIG.tipHeight;
-  const curves = getCurves();
-
-  drawDot(curves[0].p0, CONFIG.pointSize, CONFIG.pointColor);
-
-  for (const curve of curves) {
-    const t = getProgress(curve, tipY);
-
-    if (t === 0) {
-      continue;
-    }
-
-    const s = splitCurve(curve, t);
-
-    ctx.beginPath();
-    ctx.moveTo(curve.p0.x, curve.p0.y);
-    ctx.bezierCurveTo(s.a.x, s.a.y, s.d.x, s.d.y, s.tip.x, s.tip.y);
-    ctx.strokeStyle = CONFIG.lineColor;
-    ctx.lineWidth = CONFIG.lineWidth;
-    ctx.stroke();
-
-    drawDot(curve.p0, CONFIG.pointSize, CONFIG.pointColor);
-    if (t === 1) {
-      drawDot(curve.p3, CONFIG.pointSize, CONFIG.pointColor);
+function anchorPoints() {
+  const points = [];
+  for (const anchor of document.querySelectorAll(".curve-anchor")) {
+    const box = anchor.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    if (box.height === 0) {
+      points.push({ x: x, y: box.top });
     } else {
-      drawRing(curve.p3, CONFIG.pointSize, CONFIG.pointColor);
-      drawDot(s.tip, CONFIG.pointSize + 4, CONFIG.lineColor);
+      points.push({ x: x, y: box.top - 16 }, { x: x, y: box.bottom + 16 });
     }
+  }
+  return points;
+}
+
+function drawCurve() {
+  curveCtx.clearRect(0, 0, curveCanvas.width, curveCanvas.height);
+  curveCtx.strokeStyle = "white";
+  curveCtx.fillStyle = "white";
+  curveCtx.lineWidth = 4;
+
+  const points = anchorPoints();
+  const tipY = curveCanvas.height / 2;
+
+  for (let i = 0; i + 1 < points.length; i++) {
+    const start = points[i];
+    const end = points[i + 1];
+    const t = Math.min(1, (tipY - start.y) / (end.y - start.y));
+    if (t <= 0) {
+      break;
+    }
+
+    const reach = (end.y - start.y) * 0.85;
+    const control1 = { x: start.x, y: start.y + reach };
+    const control2 = { x: end.x, y: end.y - reach };
+
+    const a = mix(start, control1, t);
+    const b = mix(control1, control2, t);
+    const c = mix(control2, end, t);
+    const d = mix(a, b, t);
+    const tip = mix(d, mix(b, c, t), t);
+
+    curveCtx.beginPath();
+    curveCtx.moveTo(start.x, start.y);
+    curveCtx.bezierCurveTo(a.x, a.y, d.x, d.y, tip.x, tip.y);
+    curveCtx.stroke();
+
+    curveCtx.beginPath();
+    circle(curveCtx, start.x, start.y, 5);
+    circle(curveCtx, tip.x, tip.y, 7);
+    curveCtx.fill();
   }
 }
 
 function resize() {
-  canvas.width = canvas.clientWidth;
-  canvas.height = canvas.clientHeight;
-  draw();
+  curveCanvas.width = innerWidth;
+  curveCanvas.height = innerHeight;
+  drawCurve();
 }
 
-window.addEventListener("scroll", draw);
-window.addEventListener("resize", resize);
-window.addEventListener("load", resize);
+addEventListener("scroll", drawCurve);
+addEventListener("resize", resize);
+addEventListener("load", resize);
 resize();
+
+
+const logoCanvas = document.getElementById("logo-canvas");
+drawLogo(logoCanvas.getContext("2d"), makeLogo(logoCanvas.height / 1684, 0, 0), "#f4f4f2");
+
+
+const zoomRow = document.getElementById("zoom-row");
+const zoomButton = document.getElementById("zoom-button");
+
+zoomButton.addEventListener("click", function () {
+  const zoomed = zoomRow.classList.toggle("zoomed");
+  zoomButton.setAttribute("aria-pressed", zoomed);
+});
+
+
+for (const button of document.querySelectorAll("nav button")) {
+  button.addEventListener("click", function () {
+    Swal.fire({
+      icon: "info",
+      title: button.getAttribute("aria-label"),
+      text: "This button is only an example on this page.",
+      background: "#111111",
+      color: "#f4f4f2",
+      confirmButtonColor: "#333333",
+    });
+  });
+}
+
+
+const diamondCanvas = document.getElementById("diamond-canvas");
+const diamondCtx = diamondCanvas.getContext("2d");
+const colourSlider = document.getElementById("diamond-colour");
+const diamond = makeLogo(0.31, 202, 39);
+const corners = diamond.flat();
+let dragged = null;
+let moving = false;
+
+function drawDiamond() {
+  diamondCtx.clearRect(0, 0, diamondCanvas.width, diamondCanvas.height);
+  drawLogo(diamondCtx, diamond, "hsl(" + colourSlider.value + ", 85%, 55%)");
+
+  diamondCtx.beginPath();
+  for (const corner of corners) {
+    circle(diamondCtx, corner.x, corner.y, 6);
+  }
+  diamondCtx.fillStyle = "white";
+  diamondCtx.fill();
+}
+
+function mousePosition(event) {
+  const box = diamondCanvas.getBoundingClientRect();
+  return {
+    x: (event.clientX - box.left) * diamondCanvas.width / box.width,
+    y: (event.clientY - box.top) * diamondCanvas.height / box.height,
+  };
+}
+
+function settle() {
+  moving = false;
+  for (const corner of corners) {
+    if (corner === dragged) {
+      continue;
+    }
+    corner.speedX = (corner.speedX + (corner.homeX - corner.x) * 0.035) * 0.82;
+    corner.speedY = (corner.speedY + (corner.homeY - corner.y) * 0.035) * 0.82;
+    corner.x += corner.speedX;
+    corner.y += corner.speedY;
+    if (Math.hypot(corner.homeX - corner.x, corner.homeY - corner.y) + Math.hypot(corner.speedX, corner.speedY) > 0.1) {
+      moving = true;
+    }
+  }
+  drawDiamond();
+  if (moving) {
+    requestAnimationFrame(settle);
+  }
+}
+
+diamondCanvas.addEventListener("pointerdown", function (event) {
+  const mouse = mousePosition(event);
+  dragged = corners.find(function (corner) {
+    return Math.hypot(corner.x - mouse.x, corner.y - mouse.y) < 20;
+  });
+  if (dragged) {
+    diamondCanvas.setPointerCapture(event.pointerId);
+  }
+});
+
+diamondCanvas.addEventListener("pointermove", function (event) {
+  if (dragged) {
+    Object.assign(dragged, mousePosition(event));
+    drawDiamond();
+  }
+});
+
+function release() {
+  dragged = null;
+  if (!moving) {
+    settle();
+  }
+}
+
+diamondCanvas.addEventListener("pointerup", release);
+diamondCanvas.addEventListener("pointercancel", release);
+colourSlider.addEventListener("input", drawDiamond);
+drawDiamond();
