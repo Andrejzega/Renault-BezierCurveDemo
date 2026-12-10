@@ -19,14 +19,14 @@ You can **[check out the website](https://andrejzega.github.io/Renault-BezierCur
 
 ## Features
 
-- **Scroll-drawn curve (`js/script.js`)**: A cubic Bézier curve traced with De Casteljau's algorithm and drawn on a canvas with `bezierCurveTo()`. It splits into two branches and joins again.
+- **Scroll-drawn curve**: A cubic Bézier curve traced with De Casteljau's algorithm and drawn on a canvas with `bezierCurveTo()`.
 - **Timeline (`index.html`)**: Bézier curves at Renault, from Bernstein's polynomials (1912) and Pierre Bézier's UNISURF to the 2021 logo.
-- **Logo with `bezierCurveTo()` (`js/logo.js`)**: The Renault logo in the navbar is drawn on a canvas, one `bezierCurveTo()` per edge.
+- **Logo with `bezierCurveTo()`**: The Renault logo in the navbar is drawn on a canvas, one `bezierCurveTo()` per edge.
 - **Logo with `<svg>`**: The same logo as an inline SVG path.
-- **Interactive logo (`js/diamond.js`)**: The same logo drawn large with `bezierCurveTo()`. Its corner points appear near the mouse, and dragging one bends the straight edges into curves before they spring back. A slider changes the colour.
+- **Interactive logo**: The same logo drawn large with `bezierCurveTo()`. Dragging a corner point bends the straight edges into curves before they spring back. A slider changes the colour.
 - **Raster vs. vector**: The original PNG logo and the SVG copy side by side, with a magnifier button that zooms into an edge to show the difference.
-- **Traced in GIMP**: The original logo was outlined with the Paths tool in GIMP. Its points are used in `js/logo.js` and the `<svg>` tag.
-- **Navbar alerts (`js/navbar.js`)**: The example search and menu buttons open SweetAlert2 popups.
+- **Traced in GIMP**: The original logo was outlined with the Paths tool in GIMP. Its points are used in `js/script.js` and the `<svg>` tag.
+- **Navbar alerts**: The example search and menu buttons open SweetAlert2 popups.
 - **Responsive Design**: Clean layout that adapts to both mobile and desktop screens.
 
 ---
@@ -47,10 +47,7 @@ Renault-BezierCurveDemo/
 │   ├── logo/                   # Original logo
 │   └── ...                     # Timeline pictures and favicon
 ├── js/
-│   ├── diamond.js              # Interactive logo with draggable points
-│   ├── logo.js                 # Logo points, navbar logo drawn with bezierCurveTo() and the zoom button
-│   ├── navbar.js               # SweetAlert2 popups for the navbar buttons
-│   └── script.js               # Scroll-drawn Bézier curve (De Casteljau)
+│   └── script.js               # Scroll curve, logos, zoom, popups and the interactive diamond
 └── index.html                  # Main page
 ```
 
