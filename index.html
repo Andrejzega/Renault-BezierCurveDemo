@@ -13,58 +13,28 @@
 
   <canvas id="curve-canvas"></canvas>
 
-  <nav class="navbar">
-    <button class="nav-button" id="search-button" type="button" aria-label="Search">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="10.5" cy="10.5" r="6.5"></circle>
-        <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
-      </svg>
+  <nav>
+    <button class="icon-button" type="button" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="21" y2="21"></line></svg>
     </button>
-
-    <canvas class="logo" id="logo-canvas" width="62" height="80" role="img" aria-label="Renault logo"></canvas>
-
-    <button class="nav-button" id="menu-button" type="button" aria-label="Menu">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
+    <canvas id="logo-canvas" width="62" height="80" role="img" aria-label="Renault logo"></canvas>
+    <button class="icon-button" type="button" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
     </button>
   </nav>
 
   <main>
-
-    <section class="hero curve-row">
-      <div class="hero-text">
+    <section class="hero">
+      <div class="text">
         <h1>Renault drew the curve first</h1>
-        <p class="hero-lead">Every smooth line on a screen, from the letters in this sentence to the badge on a car, goes back to an idea born in Renault's design office in Billancourt.</p>
-
-        <dl class="title-block">
-          <div>
-            <dt>Engineer</dt>
-            <dd>Pierre Bézier</dd>
-          </div>
-          <div>
-            <dt>Works</dt>
-            <dd>Renault, Billancourt</dd>
-          </div>
-          <div>
-            <dt>Years at Renault</dt>
-            <dd>1933–1975</dd>
-          </div>
-          <div>
-            <dt>Invention</dt>
-            <dd>UNISURF</dd>
-          </div>
-        </dl>
-
-        <p class="scroll-hint">Scroll to follow the curve.</p>
+        <p>Every smooth line on a screen, from the letters in this sentence to the badge on a car, goes back to an idea born in Renault's design office in Billancourt.</p>
+        <p class="hint">Scroll to follow the curve.</p>
       </div>
-      <div class="marker curve-anchor"></div>
+      <div class="curve-anchor"></div>
     </section>
 
-    <article class="entry image-left curve-row">
-      <img class="picture curve-anchor logo-image" src="img/1912-bernstein.png" alt="Graph of the Bernstein polynomials">
+    <article class="entry">
+      <img class="picture curve-anchor diagram" src="img/1912-bernstein.png" alt="Graph of the Bernstein polynomials">
       <div class="text">
         <p class="year">1912</p>
         <h2>The maths was waiting</h2>
@@ -73,7 +43,7 @@
       </div>
     </article>
 
-    <article class="entry image-right curve-row">
+    <article class="entry flip">
       <img class="picture curve-anchor" src="img/1933-billancourt.jpg" alt="Old postcard of the Renault factories in Billancourt">
       <div class="text">
         <p class="year">1933</p>
@@ -83,8 +53,8 @@
       </div>
     </article>
 
-    <article class="entry image-left curve-row">
-      <img class="picture curve-anchor logo-image" src="img/1960s-bezier-construction.gif" alt="A cubic Bézier curve being built from four points">
+    <article class="entry">
+      <img class="picture curve-anchor diagram" src="img/1960s-bezier-construction.gif" alt="A cubic Bézier curve being built from four points">
       <div class="text">
         <p class="year">1960s</p>
         <h2>Four points, one perfect curve</h2>
@@ -93,8 +63,8 @@
       </div>
     </article>
 
-    <article class="entry image-right curve-row">
-      <img class="picture curve-anchor logo-image" src="img/1960s-bezier-surface.png" alt="A Bézier surface shaped by a grid of control points">
+    <article class="entry flip">
+      <img class="picture curve-anchor diagram" src="img/1960s-bezier-surface.png" alt="A Bézier surface shaped by a grid of control points">
       <div class="text">
         <p class="year">Late 1960s</p>
         <h2>UNISURF: the car body goes digital</h2>
@@ -103,7 +73,7 @@
       </div>
     </article>
 
-    <article class="entry image-left curve-row">
+    <article class="entry">
       <img class="picture curve-anchor" src="img/1975-bezier-plaque.jpg" alt="Street sign of Passage Pierre Bézier in Boulogne-Billancourt">
       <div class="text">
         <p class="year">1975</p>
@@ -113,61 +83,49 @@
       </div>
     </article>
 
-    <article class="entry split curve-row" id="zoom-row">
+    <article class="entry split" id="zoom-row">
       <div class="picture curve-anchor zoom-box">
-        <img class="zoom-target raster" src="img/logo/renault-logo-original.png" alt="The Renault diamond logo as a PNG image">
+        <img class="zoom-target" src="img/logo/renault-logo-original.png" alt="The Renault diamond logo as a PNG image">
       </div>
       <div class="text">
         <p class="year">Sharp at any size</p>
         <h2>Points, not pixels</h2>
         <p><strong>Left:</strong> the original logo image, made of pixels. Up close, the edge breaks into steps.</p>
         <p><strong>Right:</strong> the logo as Bézier points. It stays crisp however close you look.</p>
-        <button class="zoom-button" id="zoom-button" type="button" aria-label="Zoom in on an edge" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5"></circle>
-            <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
-            <line x1="7.5" y1="10.5" x2="13.5" y2="10.5"></line>
-            <line class="zoom-plus" x1="10.5" y1="7.5" x2="10.5" y2="13.5"></line>
-          </svg>
+        <button class="icon-button zoom-button" id="zoom-button" type="button" aria-label="Zoom in on an edge" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="21" y2="21"></line><line x1="7.5" y1="10.5" x2="13.5" y2="10.5"></line><line class="zoom-plus" x1="10.5" y1="7.5" x2="10.5" y2="13.5"></line></svg>
         </button>
       </div>
-      <div class="picture curve-anchor zoom-box">
+      <div class="picture zoom-box">
         <svg class="zoom-target" viewBox="0 0 1280 1684" role="img" aria-label="The Renault diamond logo as an SVG">
           <path d="M 448,0 C 448,0 576,0 576,0 576,0 127,842 127,842 127,842 512,1561 512,1561 512,1561 896,842 896,842 896,842 671,421 671,421 671,421 735,302 735,302 735,302 1022,842 1022,842 1022,842 576,1684 576,1684 576,1684 448,1684 448,1684 448,1684 0,842 0,842 0,842 448,0 448,0 Z M 704,0 C 704,0 832,0 832,0 832,0 1280,842 1280,842 1280,842 832,1684 832,1684 832,1684 704,1684 704,1684 704,1684 1153,842 1153,842 1153,842 768,123 768,123 768,123 384,842 384,842 384,842 608,1263 608,1263 608,1263 544,1382 544,1382 544,1382 256,842 256,842 256,842 704,0 704,0 Z"></path>
         </svg>
       </div>
     </article>
 
-    <article class="entry image-left curve-row">
-      <canvas class="picture curve-anchor diamond-canvas" id="diamond-canvas" width="800" height="600" role="img" aria-label="The Renault diamond logo, drawn with Bézier curves"></canvas>
+    <article class="entry">
+      <canvas class="picture curve-anchor" id="diamond-canvas" width="800" height="600" role="img" aria-label="The Renault diamond logo, drawn with Bézier curves"></canvas>
       <div class="text">
         <p class="year">2021</p>
         <h2>A diamond made of points</h2>
         <p>Renault's flat diamond was designed for a digital age. It is stored as Bézier points, so it looks the same on a phone screen, a showroom wall and the nose of a car.</p>
-        <p>Even its straight edges are Bézier curves, with the control points laid on the corners. Move over the diamond to see its points, drag one to bend the edges, and pick a colour.</p>
-        <label class="colour-control">
-          Colour
-          <input type="range" id="diamond-colour" min="0" max="360" value="45">
-        </label>
+        <p>Even its straight edges are Bézier curves, with the control points laid on the corners. Drag a point to bend the edges, and pick a colour.</p>
+        <label>Colour <input type="range" id="diamond-colour" min="0" max="360" value="45"></label>
       </div>
     </article>
 
-    <section class="ending curve-row">
-      <div class="marker curve-anchor"></div>
-      <p class="end-note">Renault. Drawn in curves since the 1960s.</p>
+    <section class="ending">
+      <div class="curve-anchor"></div>
+      <p>Renault. Drawn in curves since the 1960s.</p>
     </section>
-
   </main>
 
-  <footer class="footer">
+  <footer>
     <p><strong>Disclaimer:</strong> a fan-made demo. Not an official Renault website, and not affiliated with or endorsed by Renault.</p>
     <p>Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0).</p>
     <p>Made by Andrej Zega.</p>
   </footer>
 
   <script src="js/script.js"></script>
-  <script src="js/logo.js"></script>
-  <script src="js/diamond.js"></script>
-  <script src="js/navbar.js"></script>
 </body>
 </html>
