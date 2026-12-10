@@ -7,48 +7,59 @@
 
 :root {
   --white: #f4f4f2;
-  --text: #c6c9cc;
-  --muted: #85898e;
-  --rule: #333333;
-  --veil: rgba(0, 0, 0, 0.75);
+  --text-color: #c6c9cc;
+  --grey: #85898e;
+  --border-color: #333333;
+  --text-background: rgba(0, 0, 0, 0.75);
 }
 
 body {
   margin: 0;
-  color: var(--text);
-  font: 17px/1.65 "Mona Sans", Arial, sans-serif;
-  background: black;
+  color: var(--text-color);
+  font-family: "Mona Sans", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  background-color: black;
 }
 
 h1, h2, .year, .ending p {
-  margin: 0 0 16px;
+  margin-top: 0;
+  margin-bottom: 16px;
   color: var(--white);
   font-weight: 600;
   font-stretch: 125%;
   line-height: 1.1;
 }
 
-h1 { font-size: 68px; }
-h2 { font-size: 34px; }
+h1 {
+  font-size: 68px;
+}
+
+h2 {
+  font-size: 34px;
+}
 
 #curve-canvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
 }
 
 nav {
   position: fixed;
-  inset: 0 0 auto;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 64px;
   padding: 0 20px;
-  background: rgba(0, 0, 0, 0.85);
-  border-bottom: 1px solid var(--rule);
+  background-color: rgba(0, 0, 0, 0.85);
+  border-bottom: 1px solid var(--border-color);
 }
 
 #logo-canvas {
@@ -61,15 +72,14 @@ nav {
   height: 44px;
   padding: 10px;
   background: none;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--border-color);
   cursor: pointer;
 }
 
 .icon-button svg {
   fill: none;
-  stroke: var(--text);
+  stroke: var(--text-color);
   stroke-width: 2;
-  stroke-linecap: round;
 }
 
 main {
@@ -94,7 +104,7 @@ main {
 }
 
 .text {
-  max-width: 33em;
+  max-width: 560px;
 }
 
 .hero .text, .flip .text {
@@ -102,7 +112,7 @@ main {
 }
 
 .hint, .year {
-  color: var(--muted);
+  color: var(--grey);
 }
 
 .year {
@@ -114,13 +124,13 @@ main {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: black;
-  border: 1px solid var(--rule);
+  background-color: black;
+  border: 1px solid var(--border-color);
 }
 
 .diagram {
   object-fit: contain;
-  background: white;
+  background-color: white;
 }
 
 .flip {
@@ -140,11 +150,8 @@ main {
 .split .text {
   justify-self: center;
   padding: 0 32px;
-}
-
-.split .text {
-  background: var(--veil);
-  box-shadow: 0 0 32px 24px var(--veil);
+  background-color: var(--text-background);
+  box-shadow: 0 0 32px 24px var(--text-background);
 }
 
 .split .year {
@@ -158,18 +165,18 @@ main {
   overflow: hidden;
 }
 
-.zoom-target {
+.zoom-box img, .zoom-box svg {
   height: 80%;
   fill: var(--white);
   transform-origin: 17.5% 25%;
   transition: transform 0.8s;
 }
 
-img.zoom-target {
+.zoom-box img {
   filter: invert(1) brightness(1.1);
 }
 
-.zoomed .zoom-target {
+.zoomed .zoom-box img, .zoomed .zoom-box svg {
   transform: scale(40);
   image-rendering: pixelated;
 }
@@ -188,7 +195,7 @@ img.zoom-target {
 }
 
 label {
-  color: var(--muted);
+  color: var(--grey);
 }
 
 label input {
@@ -213,22 +220,48 @@ label input {
 footer {
   position: relative;
   padding: 32px 20px;
-  color: var(--muted);
+  color: var(--grey);
   font-size: 14px;
   text-align: center;
-  background: black;
-  border-top: 1px solid var(--rule);
+  background-color: black;
+  border-top: 1px solid var(--border-color);
 }
 
 @media (max-width: 820px) {
-  h1 { font-size: 40px; }
-  h2 { font-size: 28px; }
-  .year { font-size: 56px; }
-  .ending p { font-size: 30px; }
+  h1 {
+    font-size: 40px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  .year {
+    font-size: 56px;
+  }
+
+  .ending p {
+    font-size: 30px;
+  }
 
   .hero, .entry, .flip {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+    column-gap: 16px;
+  }
+
+  .split .picture {
+    width: 100%;
+  }
+
+  .split .text {
+    grid-column: span 2;
+    order: 1;
   }
 
   .picture {
@@ -240,23 +273,9 @@ footer {
     justify-self: end;
   }
 
-  .text {
-    background: var(--veil);
-    box-shadow: 0 0 32px 24px var(--veil);
-  }
-
-  .split {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 16px;
-  }
-
-  .split .picture {
-    width: 100%;
-  }
-
-  .split .text {
-    grid-column: 1 / 3;
-    grid-row: 2;
+  .text, .split .text {
     padding: 0;
+    background-color: var(--text-background);
+    box-shadow: 0 0 32px 24px var(--text-background);
   }
 }
