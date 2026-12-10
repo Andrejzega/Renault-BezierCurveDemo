@@ -10,6 +10,7 @@
   --text: #c6c9cc;
   --muted: #85898e;
   --rule: #333333;
+  --veil: rgba(0, 0, 0, 0.75);
 }
 
 body {
@@ -141,6 +142,11 @@ main {
   padding: 0 32px;
 }
 
+.split .text {
+  background: var(--veil);
+  box-shadow: 0 0 32px 24px var(--veil);
+}
+
 .split .year {
   font-size: 44px;
 }
@@ -235,7 +241,8 @@ footer {
   }
 
   .text {
-    background: black;
+    background: var(--veil);
+    box-shadow: 0 0 32px 24px var(--veil);
   }
 
   .split {
