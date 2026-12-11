@@ -33,6 +33,8 @@ You can **[check out the website](https://andrejzega.github.io/Renault-BezierCur
 
 ## Preview
 
+![Top of the page](docs/top.png)
+
 ![Showcase picture](docs/showcase.png)
 
 ## Project Structure
