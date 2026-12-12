@@ -21,12 +21,15 @@ You can **[check out the website](https://andrejzega.github.io/Renault-BezierCur
 
 - **Scroll-drawn curve**: A cubic Bézier curve traced with De Casteljau's algorithm and drawn on a canvas with `bezierCurveTo()`.
 - **Timeline (`index.html`)**: Bézier curves at Renault, from Bernstein's polynomials (1912) and Pierre Bézier's UNISURF to the 2021 logo.
+- **Scroll arrows**: Pulsing arrows at the top of the page invite you to scroll.
+- **Bernstein graph as SVG**: The 1912 graph is redrawn as an SVG file, with every polynomial made of cubic Bézier pieces.
 - **Logo with `bezierCurveTo()`**: The Renault logo in the navbar is drawn on a canvas, one `bezierCurveTo()` per edge.
 - **Logo with `<svg>`**: The same logo as an inline SVG path.
 - **Interactive logo**: The same logo drawn large with `bezierCurveTo()`. Dragging a corner point bends the straight edges into curves before they spring back. A slider changes the colour.
 - **Raster vs. vector**: The original PNG logo and the SVG copy side by side, with a magnifier button that zooms into an edge to show the difference.
 - **Traced in GIMP**: The original logo was outlined with the Paths tool in GIMP. Its points are used in `js/script.js` and the `<svg>` tag.
-- **Navbar alerts**: The example search and menu buttons open SweetAlert2 popups.
+- **Back to top**: A button at the end of the page scrolls smoothly back to the top.
+- **Favicon**: A transparent SVG favicon that is black in light mode and white in dark mode.
 - **Responsive Design**: Clean layout that adapts to both mobile and desktop screens.
 
 ---
@@ -47,9 +50,9 @@ Renault-BezierCurveDemo/
 ├── docs/                       # Contains documentation pictures for this README.md
 ├── img/
 │   ├── logo/                   # Original logo
-│   └── ...                     # Timeline pictures and favicon
+│   └── ...                     # Timeline pictures, Bernstein graph (SVG) and favicon
 ├── js/
-│   └── script.js               # Scroll curve, logos, zoom, popups and the interactive diamond
+│   └── script.js               # Scroll curve, logos, zoom, back to top button and the interactive diamond
 └── index.html                  # Main page
 ```
 
@@ -58,12 +61,11 @@ Renault-BezierCurveDemo/
 ## Used Technologies
 
 - **HTML5** – Website structure, inline SVG
-- **CSS3** – Responsive layout, styling, zoom animation
+- **CSS3** – Responsive layout, styling, zoom and arrow animations
 - **Vanilla JavaScript** – Canvas drawing with `bezierCurveTo()`, De Casteljau's algorithm
-- **SweetAlert2** – Popups for the navbar buttons
 - **GIMP** – Tracing the logo with the Paths tool
 
 ## Credits
 
-- Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0).
+- Pictures from Wikimedia Commons: Bernstein polynomials redrawn after the graph by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0).
 - Font: [Mona Sans](https://github.com/github/mona-sans) (SIL Open Font License).

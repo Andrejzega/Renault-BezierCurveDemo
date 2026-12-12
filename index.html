@@ -7,27 +7,13 @@
   <title>Renault | Drawn in Curves</title>
   <link rel="icon" href="img/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
 
   <canvas id="curve-canvas"></canvas>
 
   <nav>
-    <button class="icon-button" id="search-button" title="Search">
-      <svg viewBox="0 0 24 24">
-        <circle cx="10.5" cy="10.5" r="6.5"></circle>
-        <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
-      </svg>
-    </button>
     <canvas id="logo-canvas" width="62" height="80"></canvas>
-    <button class="icon-button" id="menu-button" title="Menu">
-      <svg viewBox="0 0 24 24">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
   </nav>
 
   <main>
@@ -38,10 +24,14 @@
         <p class="hint">Scroll to follow the curve.</p>
       </div>
       <div class="curve-anchor"></div>
+      <svg class="scroll-arrows" viewBox="0 0 40 40">
+        <polyline points="8,8 20,20 32,8"></polyline>
+        <polyline points="8,20 20,32 32,20"></polyline>
+      </svg>
     </section>
 
     <article class="entry">
-      <img class="picture curve-anchor diagram" src="img/1912-bernstein.png" alt="Graph of the Bernstein polynomials">
+      <img class="picture curve-anchor" src="img/1912-bernstein.svg" alt="Graph of the Bernstein polynomials">
       <div class="text">
         <p class="year">1912</p>
         <h2>The maths was waiting</h2>
@@ -129,12 +119,17 @@
     <section class="ending">
       <div class="curve-anchor"></div>
       <p>Renault. Drawn in curves since the 1960s.</p>
+      <button class="icon-button top-button" id="top-button" title="Back to top">
+        <svg viewBox="0 0 24 24">
+          <polyline points="6,15 12,9 18,15"></polyline>
+        </svg>
+      </button>
     </section>
   </main>
 
   <footer>
     <p><strong>Disclaimer:</strong> a fan-made demo. Not an official Renault website, and not affiliated with or endorsed by Renault.</p>
-    <p>Pictures from Wikimedia Commons: Bernstein polynomials by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0).</p>
+    <p>Pictures from Wikimedia Commons: Bernstein polynomials redrawn after the graph by VisorZ (CC BY-SA 4.0), Billancourt postcard (Archives des Hauts-de-Seine, Licence Ouverte), Bézier animation by Phil Tregoning (public domain), Bézier surface by Wojciech Muła (CC BY-SA 3.0), street sign by Chabe01 (CC BY-SA 4.0).</p>
     <p>Made by Andrej Zega.</p>
   </footer>
 

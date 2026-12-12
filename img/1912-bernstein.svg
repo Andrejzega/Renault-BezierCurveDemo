@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" font-family="Arial, Helvetica, sans-serif">
+  <rect width="960" height="720" fill="black"/>
+  <g stroke="#2a2a2a" stroke-width="1">
+    <line x1="264" y1="50" x2="264" y2="630"/>
+    <line x1="100" y1="514" x2="920" y2="514"/>
+    <line x1="428" y1="50" x2="428" y2="630"/>
+    <line x1="100" y1="398" x2="920" y2="398"/>
+    <line x1="592" y1="50" x2="592" y2="630"/>
+    <line x1="100" y1="282" x2="920" y2="282"/>
+    <line x1="756" y1="50" x2="756" y2="630"/>
+    <line x1="100" y1="166" x2="920" y2="166"/>
+    <line x1="920" y1="50" x2="920" y2="630"/>
+    <line x1="100" y1="50" x2="920" y2="50"/>
+  </g>
+  <g stroke="#85898e" stroke-width="3">
+    <line x1="100" y1="40" x2="100" y2="630"/>
+    <line x1="100" y1="630" x2="930" y2="630"/>
+  </g>
+  <g fill="#85898e" font-size="28">
+    <text x="84" y="668" text-anchor="middle">0</text>
+    <text x="264" y="668" text-anchor="middle">0.2</text>
+    <text x="84" y="524" text-anchor="end">0.2</text>
+    <text x="428" y="668" text-anchor="middle">0.4</text>
+    <text x="84" y="408" text-anchor="end">0.4</text>
+    <text x="592" y="668" text-anchor="middle">0.6</text>
+    <text x="84" y="292" text-anchor="end">0.6</text>
+    <text x="756" y="668" text-anchor="middle">0.8</text>
+    <text x="84" y="176" text-anchor="end">0.8</text>
+    <text x="920" y="668" text-anchor="middle">1</text>
+    <text x="84" y="60" text-anchor="end">1</text>
+    <text x="930" y="706" text-anchor="end" font-style="italic">u</text>
+  </g>
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path stroke="#f4f4f2" d="M 100,50 C 373.3333333333333,50 646.6666666666666,50 920,50"/>
+    <path stroke="#ff6b6b" d="M 100,50 C 134.2,146.7 168.3,225.3 202.5,290 236.7,354.8 270.8,405.7 305,446.5 339.2,487.3 373.3,517.9 407.5,541.5 441.7,565.1 475.8,581.7 510,593.8 544.2,605.8 578.3,613.4 612.5,618.5 646.7,623.6 680.8,626.2 715,627.7 749.2,629.2 783.3,629.7 817.5,629.9 851.7,630 885.8,630 920,630"/>
+    <path stroke="#ffd166" d="M 100,630 C 134.2,533.3 168.3,472.7 202.5,435.7 236.7,398.7 270.8,385.3 305,385.3 339.2,385.3 373.3,398.7 407.5,417.6 441.7,436.5 475.8,460.8 510,485 544.2,509.2 578.3,533.1 612.5,553.5 646.7,573.9 680.8,590.7 715,602.8 749.2,614.9 783.3,622.3 817.5,626 851.7,629.8 885.8,630 920,630"/>
+    <path stroke="#5ee08a" d="M 100,630 C 134.2,630 168.3,612.2 202.5,588.4 236.7,564.6 270.8,534.8 305,507.7 339.2,480.5 373.3,455.8 407.5,438.8 441.7,421.8 475.8,412.5 510,412.5 544.2,412.5 578.3,421.8 612.5,438.8 646.7,455.8 680.8,480.5 715,507.7 749.2,534.8 783.3,564.6 817.5,588.4 851.7,612.2 885.8,630 920,630"/>
+    <path stroke="#5aa9ff" d="M 100,630 C 134.2,630 168.3,629.8 202.5,626 236.7,622.3 270.8,614.9 305,602.8 339.2,590.7 373.3,573.9 407.5,553.5 441.7,533.1 475.8,509.2 510,485 544.2,460.8 578.3,436.5 612.5,417.6 646.7,398.7 680.8,385.3 715,385.3 749.2,385.3 783.3,398.7 817.5,435.7 851.7,472.7 885.8,533.3 920,630"/>
+    <path stroke="#c77dff" d="M 100,630 C 134.2,630 168.3,630 202.5,629.9 236.7,629.7 270.8,629.2 305,627.7 339.2,626.2 373.3,623.6 407.5,618.5 441.7,613.4 475.8,605.8 510,593.8 544.2,581.7 578.3,565.1 612.5,541.5 646.7,517.9 680.8,487.3 715,446.5 749.2,405.7 783.3,354.8 817.5,290 851.7,225.3 885.8,146.7 920,50"/>
+  </g>
+  <rect x="385" y="90" width="250" height="284" fill="#111111" stroke="#333333"/>
+  <g font-size="30" fill="#c6c9cc">
+    <line x1="405" y1="122" x2="445" y2="122" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round"/>
+    <text x="459" y="132"><tspan font-style="italic">B</tspan><tspan font-size="20" dy="8">0</tspan><tspan font-size="20" dx="-11" dy="-22">4</tspan><tspan dy="14">(<tspan font-style="italic">u</tspan>)</tspan></text>
+    <line x1="405" y1="166" x2="445" y2="166" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+    <text x="459" y="176"><tspan font-style="italic">B</tspan><tspan font-size="20" dy="8">1</tspan><tspan font-size="20" dx="-11" dy="-22">4</tspan><tspan dy="14">(<tspan font-style="italic">u</tspan>)</tspan></text>
+    <line x1="405" y1="210" x2="445" y2="210" stroke="#5ee08a" stroke-width="6" stroke-linecap="round"/>
+    <text x="459" y="220"><tspan font-style="italic">B</tspan><tspan font-size="20" dy="8">2</tspan><tspan font-size="20" dx="-11" dy="-22">4</tspan><tspan dy="14">(<tspan font-style="italic">u</tspan>)</tspan></text>
+    <line x1="405" y1="254" x2="445" y2="254" stroke="#5aa9ff" stroke-width="6" stroke-linecap="round"/>
+    <text x="459" y="264"><tspan font-style="italic">B</tspan><tspan font-size="20" dy="8">3</tspan><tspan font-size="20" dx="-11" dy="-22">4</tspan><tspan dy="14">(<tspan font-style="italic">u</tspan>)</tspan></text>
+    <line x1="405" y1="298" x2="445" y2="298" stroke="#c77dff" stroke-width="6" stroke-linecap="round"/>
+    <text x="459" y="308"><tspan font-style="italic">B</tspan><tspan font-size="20" dy="8">4</tspan><tspan font-size="20" dx="-11" dy="-22">4</tspan><tspan dy="14">(<tspan font-style="italic">u</tspan>)</tspan></text>
+    <line x1="405" y1="342" x2="445" y2="342" stroke="#f4f4f2" stroke-width="6" stroke-linecap="round"/>
+    <text x="459" y="352">Sum = 1</text>
+  </g>
+</svg>

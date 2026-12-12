@@ -140,23 +140,8 @@ zoomButton.addEventListener("click", function () {
 });
 
 
-function showExample(title) {
-  Swal.fire({
-    icon: "info",
-    title: title,
-    text: "This button is only an example on this page.",
-    background: "#111111",
-    color: "#f4f4f2",
-    confirmButtonColor: "#333333",
-  });
-}
-
-document.getElementById("search-button").addEventListener("click", function () {
-  showExample("Search");
-});
-
-document.getElementById("menu-button").addEventListener("click", function () {
-  showExample("Menu");
+document.getElementById("top-button").addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 

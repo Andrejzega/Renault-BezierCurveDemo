@@ -55,7 +55,7 @@ nav {
   z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   height: 64px;
   padding: 0 20px;
   background-color: rgba(0, 0, 0, 0.85);
@@ -98,9 +98,37 @@ main {
 }
 
 .hero {
+  position: relative;
   grid-template-columns: 1fr 30%;
   min-height: 100vh;
   margin-bottom: 60vh;
+}
+
+.scroll-arrows {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  width: 40px;
+  margin-left: -20px;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
 }
 
 .text {
@@ -215,6 +243,11 @@ label input {
 .ending p {
   font-size: 48px;
   text-align: center;
+}
+
+.top-button {
+  width: 56px;
+  height: 56px;
 }
 
 footer {
