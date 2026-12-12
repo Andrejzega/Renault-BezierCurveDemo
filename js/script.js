@@ -127,11 +127,6 @@ window.addEventListener("load", resizeCurve);
 resizeCurve();
 
 
-const logoCanvas = document.getElementById("logo-canvas");
-const logoCtx = logoCanvas.getContext("2d");
-drawLogo(logoCtx, makeLogo(0.0475, 0, 0), "#f4f4f2");
-
-
 const zoomRow = document.getElementById("zoom-row");
 const zoomButton = document.getElementById("zoom-button");
 

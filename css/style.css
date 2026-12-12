@@ -62,9 +62,10 @@ nav {
   border-bottom: 1px solid var(--border-color);
 }
 
-#logo-canvas {
+.nav-logo {
   width: 31px;
   height: 40px;
+  fill: var(--white);
 }
 
 .icon-button {

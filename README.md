@@ -23,9 +23,9 @@ You can **[check out the website](https://andrejzega.github.io/Renault-BezierCur
 - **Timeline (`index.html`)**: Bézier curves at Renault, from Bernstein's polynomials (1912) and Pierre Bézier's UNISURF to the 2021 logo.
 - **Scroll arrows**: Pulsing arrows at the top of the page invite you to scroll.
 - **Bernstein graph as SVG**: The 1912 graph is redrawn as an SVG file, with every polynomial made of cubic Bézier pieces.
-- **Logo with `bezierCurveTo()`**: The Renault logo in the navbar is drawn on a canvas, one `bezierCurveTo()` per edge.
-- **Logo with `<svg>`**: The same logo as an inline SVG path.
-- **Interactive logo**: The same logo drawn large with `bezierCurveTo()`. Dragging a corner point bends the straight edges into curves before they spring back. A slider changes the colour.
+- **Logo with `bezierCurveTo()`**: The interactive Renault logo is drawn on a canvas, one `bezierCurveTo()` per edge.
+- **Logo with `<svg>`**: The same logo as an inline SVG path, in the navbar and next to the original image.
+- **Interactive logo**: Dragging a corner point bends the straight edges into curves before they spring back. A slider changes the colour.
 - **Raster vs. vector**: The original PNG logo and the SVG copy side by side, with a magnifier button that zooms into an edge to show the difference.
 - **Traced in GIMP**: The original logo was outlined with the Paths tool in GIMP. Its points are used in `js/script.js` and the `<svg>` tag.
 - **Back to top**: A button at the end of the page scrolls smoothly back to the top.
